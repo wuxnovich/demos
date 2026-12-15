@@ -1,0 +1,117 @@
+body.theme-petrozavodsk-evakuator {
+  --bg: #f3f0e7;
+  --surface: #ffffff;
+  --text: #161616;
+  --muted: #5c5a52;
+  --accent: #ffd200;
+  --accent-2: #1a1a1a;
+  --on-accent: #111111;
+  --line: #dcd7c7;
+  --radius: 8px;
+  --btn-radius: 6px;
+  --photo-radius: 4px;
+  --mark-radius: 4px;
+  --font-head: Impact, "Arial Black", "Arial Narrow", Arial, sans-serif;
+  --head-weight: 900;
+  --head-transform: uppercase;
+  --head-tracking: 0.02em;
+  --header-bg: #111111;
+  --header-text: #ffffff;
+  --header-line: rgba(255, 255, 255, 0.14);
+  --hero-bg:
+    linear-gradient(115deg, transparent 0 68%, rgba(255, 210, 0, 0.92) 68% 77%, transparent 77% 84%, rgba(255, 210, 0, 0.92) 84% 93%, transparent 93%),
+    linear-gradient(135deg, #111111 0%, #1e1e1e 55%, #2a2a2a 100%);
+  --hero-text: #ffffff;
+  --hero-muted: #d5d2c8;
+  --hero-eyebrow: #ffd200;
+  --footer-bg: #111111;
+  --footer-text: #d8d5cb;
+  --footer-heading: #ffd200;
+  --footer-line: rgba(255, 255, 255, 0.14);
+  --secondary-bg: transparent;
+  --secondary-text: #ffffff;
+  --star: #ffd200;
+  --review-border: 5px solid #ffd200;
+}
+
+body.theme-petrozavodsk-evakuator .site-header {
+  border-bottom: 4px solid var(--accent);
+}
+
+body.theme-petrozavodsk-evakuator .site-header .tab {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.theme-petrozavodsk-evakuator .site-header .tab:hover {
+  color: #ffd200;
+  border-bottom-color: #ffd200;
+}
+
+body.theme-petrozavodsk-evakuator .hero h1 {
+  font-size: clamp(42px, 10vw, 80px);
+  line-height: 0.95;
+}
+
+body.theme-petrozavodsk-evakuator h2 {
+  display: inline-block;
+  padding-bottom: 8px;
+  border-bottom: 4px solid var(--accent);
+}
+
+body.theme-petrozavodsk-evakuator .service-group {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+body.theme-petrozavodsk-evakuator .service-price {
+  justify-self: end;
+  max-width: 240px;
+  padding: 2px 8px;
+  background: #111111;
+  color: #ffd200;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+body.theme-petrozavodsk-evakuator .review-card {
+  background: #ffffff;
+}
+
+body.theme-petrozavodsk-evakuator .photo-grid figure {
+  border: 2px solid #111111;
+}
+
+body.theme-petrozavodsk-evakuator .contacts-card {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+body.theme-petrozavodsk-evakuator .btn-primary:hover {
+  background: #e6bf00;
+}
+
+body.theme-petrozavodsk-evakuator .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.theme-petrozavodsk-evakuator .contacts-card a,
+body.theme-petrozavodsk-evakuator .footer-col a {
+  color: inherit;
+}
+
+@media (max-width: 560px) {
+  body.theme-petrozavodsk-evakuator .service-price {
+    justify-self: start;
+    max-width: none;
+  }
+}
+
+@media (min-width: 640px) {
+  body.theme-petrozavodsk-evakuator .photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}

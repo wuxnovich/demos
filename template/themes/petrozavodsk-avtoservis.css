@@ -1,0 +1,100 @@
+body.theme-petrozavodsk-avtoservis {
+  --bg: #f0f1f3;
+  --surface: #ffffff;
+  --text: #15181b;
+  --muted: #5c646d;
+  --accent: #ff5a1f;
+  --accent-2: #c93d07;
+  --on-accent: #111111;
+  --line: #d8dde3;
+  --radius: 4px;
+  --btn-radius: 3px;
+  --photo-radius: 2px;
+  --mark-radius: 2px;
+  --font-head: "Arial Narrow", "Roboto Condensed", Impact, Arial, sans-serif;
+  --head-weight: 700;
+  --head-transform: uppercase;
+  --head-tracking: 0.01em;
+  --header-bg: #14171a;
+  --header-text: #f4f6f8;
+  --header-line: rgba(255, 255, 255, 0.12);
+  --hero-bg:
+    repeating-linear-gradient(135deg, rgba(255, 90, 31, 0.16) 0 10px, transparent 10px 20px),
+    linear-gradient(135deg, #14171a 0%, #1f252b 65%, #2b333b 100%);
+  --hero-text: #ffffff;
+  --hero-muted: #c3cbd3;
+  --hero-eyebrow: #ff7a45;
+  --footer-bg: #14171a;
+  --footer-text: #c9d0d7;
+  --footer-heading: #ff7a45;
+  --footer-line: rgba(255, 255, 255, 0.12);
+  --star: #ffb01f;
+  --photo-border: 0;
+  --review-border: 5px solid var(--accent);
+}
+
+body.theme-petrozavodsk-avtoservis .site-header {
+  border-bottom: 4px solid var(--accent);
+}
+
+body.theme-petrozavodsk-avtoservis .brand-text strong {
+  letter-spacing: 0.05em;
+}
+
+body.theme-petrozavodsk-avtoservis .site-header .tab {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+body.theme-petrozavodsk-avtoservis .hero h1 {
+  font-size: clamp(40px, 9vw, 74px);
+  font-style: italic;
+}
+
+body.theme-petrozavodsk-avtoservis h2 {
+  padding-left: 12px;
+  border-left: 6px solid var(--accent);
+}
+
+body.theme-petrozavodsk-avtoservis .service-group {
+  border-left: 5px solid var(--accent);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+body.theme-petrozavodsk-avtoservis .service-price {
+  justify-self: end;
+  max-width: 240px;
+  padding: 2px 7px;
+  background: #fff0e9;
+  color: var(--accent-2);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+body.theme-petrozavodsk-avtoservis .review-card {
+  background: #ffffff;
+}
+
+body.theme-petrozavodsk-avtoservis .photo-grid figure {
+  border: 2px solid #14171a;
+}
+
+body.theme-petrozavodsk-avtoservis .contacts-card {
+  border-top: 4px solid var(--accent);
+}
+
+@media (max-width: 560px) {
+  body.theme-petrozavodsk-avtoservis .service-price {
+    justify-self: start;
+    max-width: none;
+  }
+}
+
+@media (min-width: 640px) {
+  body.theme-petrozavodsk-avtoservis .photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}

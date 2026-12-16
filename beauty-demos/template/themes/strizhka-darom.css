@@ -1,0 +1,47 @@
+body.theme-strizhka-darom {
+  --bg: #fde5cc;
+  --surface: #fff4e6;
+  --text: #171412;
+  --muted: #6f655c;
+  --accent: #e0162b;
+  --accent-2: #a30f1f;
+  --on-accent: #ffffff;
+  --line: #f0dfcc;
+  --radius: 6px;
+  --btn-radius: 4px;
+  --photo-radius: 6px;
+  --mark-radius: 4px;
+  --font-head: "Arial Black", "Segoe UI", Arial, sans-serif;
+  --head-weight: 900;
+  --head-tracking: -0.02em;
+  --head-transform: uppercase;
+  --header-bg: #171412;
+  --header-text: #fff8ef;
+  --header-line: rgba(255, 248, 239, 0.16);
+  --hero-bg: repeating-linear-gradient(135deg, #fde5cc 0 24px, #fbd7b5 24px 48px);
+  --hero-text: #171412;
+  --hero-muted: #5a4c42;
+  --hero-eyebrow: #e0162b;
+  --footer-bg: #171412;
+  --footer-text: #f4e8da;
+  --footer-heading: #ff6b78;
+  --footer-line: rgba(255, 255, 255, 0.15);
+  --secondary-bg: #ffffff;
+  --secondary-text: #171412;
+  --star: #e0162b;
+  --review-border: 5px solid #e0162b;
+  --reveal-y: 36px;
+  --reveal-dur: 560ms;
+}
+
+body.theme-strizhka-darom h2 { text-shadow: 3px 3px 0 #ffd9b8; }
+body.theme-strizhka-darom .service-group { border-width: 2px; border-color: #171412; box-shadow: 5px 5px 0 #e0162b; }
+body.theme-strizhka-darom .btn { text-transform: uppercase; letter-spacing: 0.04em; }
+body.theme-strizhka-darom .review-card { border-radius: 6px; border-top: 2px solid #171412; }
+
+/* Уникальный фон страницы */
+body.theme-strizhka-darom {
+  --bg-pattern: repeating-linear-gradient(135deg, #fde5cc 0 24px, #fbd7b5 24px 48px);
+  --bg-size: auto;
+}
+body.theme-strizhka-darom .block h2 { position: relative; }

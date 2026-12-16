@@ -1,0 +1,49 @@
+body.theme-belle {
+  --bg: #f4dde5;
+  --surface: #fdf4f7;
+  --text: #2b1822;
+  --muted: #7a5f6c;
+  --accent: #9c3f67;
+  --accent-2: #6f2848;
+  --on-accent: #ffffff;
+  --line: #eedbe3;
+  --radius: 14px;
+  --btn-radius: 8px;
+  --photo-radius: 12px;
+  --mark-radius: 50%;
+  --font-head: Georgia, "Times New Roman", serif;
+  --head-weight: 400;
+  --head-tracking: 0.01em;
+  --head-transform: none;
+  --header-bg: #2a1420;
+  --header-text: #fbf5f7;
+  --header-line: rgba(251, 245, 247, 0.16);
+  --hero-bg: radial-gradient(circle at 88% 16%, rgba(226, 176, 154, 0.35), transparent 45%), linear-gradient(135deg, #2a1420 0%, #472236 60%, #5c2c44 100%);
+  --hero-text: #fbf5f7;
+  --hero-muted: #e4ced8;
+  --hero-eyebrow: #e8b08f;
+  --footer-bg: #2a1420;
+  --footer-text: #ecdde4;
+  --footer-heading: #e8b08f;
+  --footer-line: rgba(255, 255, 255, 0.14);
+  --secondary-bg: transparent;
+  --secondary-text: #fbf5f7;
+  --star: #e8b08f;
+  --review-border: 4px solid #e8b08f;
+  --reveal-y: 24px;
+  --reveal-scale: 0.97;
+  --reveal-dur: 760ms;
+}
+
+body.theme-belle h2 { font-style: italic; }
+body.theme-belle .service-group { background: #fffafc; }
+body.theme-belle .service-price { font-family: Georgia, serif; }
+body.theme-belle .review-card { background: #fdf4f8; font-family: Georgia, serif; }
+body.theme-belle .btn-primary { background: linear-gradient(135deg, #9c3f67, #c9719a); }
+
+/* Уникальный фон страницы */
+body.theme-belle {
+  --bg-pattern: radial-gradient(circle at 85% 15%, rgba(232,176,143,.38), transparent 42%), radial-gradient(circle at 10% 80%, rgba(156,63,103,.16), transparent 45%);
+  --bg-size: auto;
+}
+body.theme-belle .block h2 { position: relative; }

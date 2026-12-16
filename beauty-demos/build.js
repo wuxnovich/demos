@@ -37,13 +37,41 @@ function injectBuildBits(html) {
     .replace('<!-- BUILD:BADGE -->', BADGE_HTML);
 }
 
+// У каждого сайта своя структура: шапка, герой, порядок секций,
+// вид услуг, фото, отзывов, контактов и подвала.
+const LAYOUTS = {
+  'a-a-studiya-krasoty': { header: 'classic', hero: 'editorial', order: ['services', 'photos', 'reviews', 'contacts'], services: 'table', photos: 'grid', reviews: 'quotes', contacts: 'split', footer: 'columns' },
+  'aesthetics': { header: 'centered', hero: 'center', order: ['photos', 'services', 'reviews', 'contacts'], services: 'cards', photos: 'masonry', reviews: 'grid', contacts: 'card', footer: 'centered' },
+  'aurora': { header: 'split', hero: 'split', order: ['services', 'reviews', 'photos', 'contacts'], services: 'columns', photos: 'feature', reviews: 'slider', contacts: 'banner', footer: 'band' },
+  'barbershop-parikmakherskaya': { header: 'classic', hero: 'banner', order: ['services', 'photos', 'contacts', 'reviews'], services: 'list', photos: 'strip', reviews: 'stack', contacts: 'plain', footer: 'compact' },
+  'belle': { header: 'centered', hero: 'editorial', order: ['photos', 'reviews', 'services', 'contacts'], services: 'accordion', photos: 'collage', reviews: 'quotes', contacts: 'card', footer: 'centered' },
+  'byuti-studiya': { header: 'split', hero: 'center', order: ['services', 'photos', 'reviews', 'contacts'], services: 'cards', photos: 'grid', reviews: 'masonry', contacts: 'split', footer: 'columns' },
+  'fixstyle-lounge': { header: 'minimal', hero: 'split', order: ['services', 'reviews', 'contacts', 'photos'], services: 'table', photos: 'strip', reviews: 'grid', contacts: 'banner', footer: 'band' },
+  'gulya-style': { header: 'classic', hero: 'center', order: ['reviews', 'photos', 'services', 'contacts'], services: 'compact', photos: 'masonry', reviews: 'slider', contacts: 'card', footer: 'compact' },
+  'ivva-viktoriya': { header: 'centered', hero: 'split', order: ['services', 'photos', 'reviews', 'contacts'], services: 'columns', photos: 'feature', reviews: 'stack', contacts: 'split', footer: 'columns' },
+  'khan': { header: 'classic', hero: 'banner', order: ['photos', 'services', 'reviews', 'contacts'], services: 'accordion', photos: 'collage', reviews: 'quotes', contacts: 'card', footer: 'band' },
+  'kraski': { header: 'split', hero: 'editorial', order: ['photos', 'services', 'reviews', 'contacts'], services: 'cards', photos: 'grid', reviews: 'masonry', contacts: 'banner', footer: 'centered' },
+  'mais-women-space': { header: 'centered', hero: 'editorial', order: ['photos', 'services', 'reviews', 'contacts'], services: 'list', photos: 'feature', reviews: 'quotes', contacts: 'split', footer: 'compact' },
+  'parikmakherskaya': { header: 'minimal', hero: 'compact', order: ['services', 'contacts', 'photos', 'reviews'], services: 'compact', photos: 'strip', reviews: 'stack', contacts: 'plain', footer: 'compact' },
+  'place-of-nails': { header: 'classic', hero: 'split', order: ['services', 'photos', 'reviews', 'contacts'], services: 'table', photos: 'masonry', reviews: 'grid', contacts: 'card', footer: 'columns' },
+  'sa-beauty': { header: 'split', hero: 'center', order: ['photos', 'services', 'reviews', 'contacts'], services: 'accordion', photos: 'collage', reviews: 'slider', contacts: 'split', footer: 'band' },
+  'sava-beauty': { header: 'centered', hero: 'banner', order: ['services', 'photos', 'reviews', 'contacts'], services: 'cards', photos: 'feature', reviews: 'quotes', contacts: 'banner', footer: 'centered' },
+  'shuga-hus': { header: 'minimal', hero: 'editorial', order: ['reviews', 'services', 'photos', 'contacts'], services: 'columns', photos: 'grid', reviews: 'stack', contacts: 'card', footer: 'compact' },
+  'siti-star': { header: 'classic', hero: 'compact', order: ['services', 'photos', 'contacts', 'reviews'], services: 'list', photos: 'strip', reviews: 'masonry', contacts: 'plain', footer: 'columns' },
+  'sky-lounge': { header: 'split', hero: 'split', order: ['photos', 'reviews', 'services', 'contacts'], services: 'cards', photos: 'collage', reviews: 'slider', contacts: 'banner', footer: 'band' },
+  'strizhka-darom': { header: 'minimal', hero: 'banner', order: ['services', 'photos', 'reviews', 'contacts'], services: 'compact', photos: 'grid', reviews: 'grid', contacts: 'plain', footer: 'compact' },
+  'vash-hit': { header: 'classic', hero: 'center', order: ['services', 'reviews', 'photos', 'contacts'], services: 'table', photos: 'masonry', reviews: 'quotes', contacts: 'split', footer: 'columns' }
+};
+
+const DEFAULT_LAYOUT = { header: 'classic', hero: 'left', order: ['services', 'photos', 'reviews', 'contacts'], services: 'list', photos: 'grid', reviews: 'grid', contacts: 'card', footer: 'columns' };
+
 function renderRating(c) {
   if (!c.rating || !c.rating.value) return '';
   const count = c.rating.count ? ' · ' + e(c.rating.count) : '';
   const firmMatch = String(c.sourceUrl || '').match(/\/firm\/(\d+)/);
   const firmAttr = firmMatch ? ' data-firm-id="' + e(firmMatch[1]) + '"' : '';
   return (
-    '\n        <p class="rating"' + firmAttr + '><span class="star">★</span> ' +
+    '<p class="rating"' + firmAttr + ' data-reveal style="--reveal-delay:140ms"><span class="star">★</span> ' +
     '<strong class="rating-value">' + e(c.rating.value) + '</strong>' +
     '<span class="rating-count">' + count + '</span></p>'
   );
@@ -64,7 +92,7 @@ function renderActions(c) {
       '<a class="btn ' + cls + '" href="' + e(firstPhone.href) + '">Позвонить</a>'
     );
   }
-  return out.join('\n        ');
+  return out.join('\n          ');
 }
 
 function renderHeaderCta(c) {
@@ -76,38 +104,104 @@ function renderHeaderCta(c) {
   );
 }
 
-function renderFooterContacts(c) {
-  const parts = [];
-  const phones = (c.phones || []).filter(p => p && p.display);
-  if (phones.length) {
-    const items = phones.map(p => {
-      const text = e(p.display);
-      return p.href
-        ? '<a href="' + e(p.href) + '">' + text + '</a>'
-        : text;
-    }).join('<br>');
-    parts.push('<p>' + items + '</p>');
-  }
-  if (c.address) parts.push('<p>' + e(c.address) + '</p>');
-  if (c.hours) parts.push('<p>' + e(c.hours) + '</p>');
-  return parts.join('\n          ');
+function renderHeader(c, layout) {
+  const tabs = [
+    ['#about', 'О компании'],
+    ['#services', 'Услуги и цены'],
+    ['#photos', 'Фото'],
+    ['#reviews', 'Отзывы'],
+    ['#contacts', 'Контакты']
+  ].map(([href, label]) => '        <a class="tab" href="' + href + '">' + label + '</a>').join('\n');
+  return (
+    '  <header class="site-header" id="top">\n' +
+    '    <div class="container header-inner">\n' +
+    '      <a class="brand" href="#top" aria-label="' + e(c.name) + ' — наверх">\n' +
+    '        <span class="brand-mark" aria-hidden="true">' + e((c.name || '•').trim().charAt(0).toUpperCase()) + '</span>\n' +
+    '        <span class="brand-text">\n' +
+    '          <strong>' + e(c.name) + '</strong>\n' +
+    '          <small>' + e(c.niche) + ' · ' + e(c.city) + '</small>\n' +
+    '        </span>\n' +
+    '      </a>\n' +
+    '      <nav class="tabs" aria-label="Разделы страницы">\n' + tabs + '\n      </nav>\n' +
+    '      <div class="header-cta">' + renderHeaderCta(c) + '</div>\n' +
+    '    </div>\n' +
+    '  </header>'
+  );
 }
 
-function renderPhotoSection(c) {
-  const photos = (c.photos || []).filter(Boolean);
-  if (!photos.length) return '';
-  const figs = photos.map((url, i) => {
-    const alt = c.name + ' — ' + c.niche + ', ' + c.city + ', фото ' + (i + 1);
-    const loading = i === 0 ? '' : ' loading="lazy"';
+function renderHero(c, layout) {
+  const eyebrow = '<p class="eyebrow" data-reveal>' + e(c.niche) + ' · ' + e(c.city) + '</p>';
+  const title = '<h1 data-reveal style="--reveal-delay:80ms">' + e(c.name) + '</h1>';
+  const orgType = c.orgType ? '<p class="org-type" data-reveal style="--reveal-delay:120ms">' + e(c.orgType) + '</p>' : '';
+  const rating = renderRating(c);
+  const tagline = '<p class="tagline" data-reveal style="--reveal-delay:200ms">' + e(c.heroTagline || '') + '</p>';
+  const actions = '<div class="actions" data-reveal style="--reveal-delay:300ms">' + renderActions(c) + '</div>';
+
+  if (layout.hero === 'split') {
+    const phone = (c.phones || []).find(p => p && p.display);
+    const facts = [];
+    if (c.address) facts.push('<li><span>Адрес</span><strong>' + e(c.address) + '</strong></li>');
+    if (c.hours) facts.push('<li><span>Часы работы</span><strong>' + e(c.hours) + '</strong></li>');
+    if (phone) facts.push('<li><span>Телефон</span><strong>' + e(phone.display) + '</strong></li>');
     return (
-      '        <figure><img src="' + e(url) + '" alt="' + e(alt) + '"' + loading + '></figure>'
+      '    <section class="hero hero-split" id="about">\n' +
+      '      <div class="container hero-inner">\n' +
+      '        <div class="hero-copy">\n          ' + eyebrow + '\n          ' + title + '\n          ' + orgType + '\n          ' + rating + '\n          ' + tagline + '\n          ' + actions + '\n        </div>\n' +
+      '        <aside class="hero-card" data-reveal style="--reveal-delay:260ms">\n' +
+      '          <div class="hero-card-mark" aria-hidden="true">' + e((c.name || '•').trim().charAt(0).toUpperCase()) + '</div>\n' +
+      '          <ul class="hero-facts">\n' + facts.map(f => '            ' + f).join('\n') + '\n          </ul>\n' +
+      '        </aside>\n' +
+      '      </div>\n' +
+      '    </section>'
     );
-  }).join('\n');
+  }
+
+  if (layout.hero === 'banner') {
+    return (
+      '    <section class="hero hero-banner" id="about">\n' +
+      '      <div class="hero-watermark" aria-hidden="true">' + e((c.name || '•').trim().charAt(0).toUpperCase()) + '</div>\n' +
+      '      <div class="container hero-inner">\n' +
+      '        ' + eyebrow + '\n        ' + title + '\n        ' + orgType + '\n        <div class="hero-banner-row">\n          ' + rating + '\n          ' + tagline + '\n        </div>\n        ' + actions + '\n      </div>\n' +
+      '    </section>'
+    );
+  }
+
+  if (layout.hero === 'compact') {
+    return (
+      '    <section class="hero hero-compact" id="about">\n' +
+      '      <div class="container hero-inner">\n' +
+      '        <div class="hero-compact-top">\n          ' + eyebrow + '\n          ' + title + '\n        </div>\n' +
+      '        <div class="hero-compact-bottom">\n          ' + orgType + '\n          ' + rating + '\n          ' + tagline + '\n          ' + actions + '\n        </div>\n' +
+      '      </div>\n' +
+      '    </section>'
+    );
+  }
+
+  if (layout.hero === 'editorial') {
+    return (
+      '    <section class="hero hero-editorial" id="about">\n' +
+      '      <div class="container hero-inner">\n' +
+      '        <div class="hero-editorial-title">\n          ' + eyebrow + '\n          ' + title + '\n          ' + orgType + '\n        </div>\n' +
+      '        <div class="hero-editorial-copy">\n          ' + rating + '\n          ' + tagline + '\n          ' + actions + '\n        </div>\n' +
+      '      </div>\n' +
+      '    </section>'
+    );
+  }
+
+  if (layout.hero === 'center') {
+    return (
+      '    <section class="hero hero-center" id="about">\n' +
+      '      <div class="container hero-inner">\n' +
+      '        ' + eyebrow + '\n        ' + title + '\n        ' + orgType + '\n        ' + rating + '\n        ' + tagline + '\n        ' + actions + '\n      </div>\n' +
+      '    </section>'
+    );
+  }
+
   return (
-    '      <section class="block" id="photos">\n' +
-    '        <h2>Фото</h2>\n' +
-    '        <div class="photo-grid">\n' + figs + '\n        </div>\n' +
-    '      </section>'
+    '    <section class="hero hero-left" id="about">\n' +
+    '      <div class="container hero-inner">\n' +
+    '        ' + eyebrow + '\n        ' + title + '\n        ' + orgType + '\n        ' + rating + '\n        ' + tagline + '\n        ' + actions + '\n      </div>\n' +
+    '    </section>'
   );
 }
 
@@ -117,9 +211,13 @@ function renderServiceItem(item) {
     ? item.priceOptions.filter(o => o && o.duration && o.price)
     : [];
   if (item.name) parts.push('            <span class="service-name">' + e(item.name) + '</span>');
-  if (item.desc) parts.push('            <span class="service-desc">' + e(item.desc) + '</span>');
+  if (item.desc) {
+    parts.push(
+      '            <button class="service-more" type="button" data-service-more>Подробнее</button>',
+      '            <span class="service-full" hidden>' + e(item.desc) + '</span>'
+    );
+  }
   if (options.length) {
-    // Несколько цен по длительностям: показываем пары «длительность — цена».
     const pairs = options
       .map(o => e(o.duration) + ' — <span class="service-option-price">' + e(o.price) + '</span>')
       .join(' · ');
@@ -132,33 +230,70 @@ function renderServiceItem(item) {
   return '          <li' + cls + '>\n' + parts.join('\n') + '\n          </li>';
 }
 
-function renderServicesSection(c) {
+function renderServicesSection(c, layout) {
   const groups = (c.serviceGroups || []).filter(g => g && (g.items && g.items.length));
   if (!groups.length && !c.servicesNote && !c.payments) return '';
-  const html = [];
-  groups.forEach(g => {
+  const variant = layout.services;
+  const groupHtml = groups.map((g, idx) => {
     const items = g.items.map(renderServiceItem).join('\n');
     const note = g.note ? '\n          <p class="block-note">' + e(g.note) + '</p>' : '';
-    html.push(
-      '        <div class="service-group">\n' +
+    const delay = ' style="--reveal-delay:' + (idx % 4) * 70 + 'ms"';
+    if (variant === 'accordion') {
+      return (
+        '        <details class="service-group" open data-reveal' + delay + '>\n' +
+        '          <summary><h3>' + e(g.title) + '</h3></summary>' + note + '\n' +
+        '          <ul class="service-list">\n' + items + '\n          </ul>\n' +
+        '        </details>'
+      );
+    }
+    return (
+      '        <div class="service-group" data-reveal' + delay + '>\n' +
       '          <h3>' + e(g.title) + '</h3>' + note + '\n' +
       '          <ul class="service-list">\n' + items + '\n          </ul>\n' +
       '        </div>'
     );
-  });
-  if (c.servicesNote) {
-    html.push('        <p class="block-note">' + e(c.servicesNote) + '</p>');
-  }
-  if (c.payments) {
-    html.push('        <p class="block-note">' + e(c.payments) + '</p>');
-  }
-  if (c.priceNote) {
-    html.push('        <p class="block-note">' + e(c.priceNote) + '</p>');
+  }).join('\n');
+  const notes = [];
+  if (c.servicesNote) notes.push('        <p class="block-note" data-reveal>' + e(c.servicesNote) + '</p>');
+  if (c.payments) notes.push('        <p class="block-note" data-reveal>' + e(c.payments) + '</p>');
+  if (c.priceNote) notes.push('        <p class="block-note" data-reveal>' + e(c.priceNote) + '</p>');
+  return (
+    '      <section class="block services-' + variant + '" id="services">\n' +
+    '        <h2 data-reveal>Услуги и цены</h2>\n' +
+    '        <div class="service-groups service-groups-' + variant + '">\n' + groupHtml + '\n        </div>\n' +
+    notes.join('\n') + (notes.length ? '\n' : '') +
+    '      </section>'
+  );
+}
+
+function renderPhotoSection(c, layout) {
+  const photos = (c.photos || []).filter(Boolean);
+  if (!photos.length) return '';
+  const variant = layout.photos;
+  const altBase = c.name + ' — ' + c.niche + ', ' + c.city;
+  const fig = (url, i, cls) => {
+    const alt = altBase + ', фото ' + (i + 1);
+    const loading = i === 0 ? '' : ' loading="lazy"';
+    return '        <figure' + (cls ? ' class="' + cls + '"' : '') + ' data-reveal style="--reveal-delay:' + ((i % 4) * 80) + 'ms"><img src="' + e(url) + '" alt="' + e(alt) + '"' + loading + '></figure>';
+  };
+  let inner;
+  if (variant === 'strip') {
+    inner = '        <div class="photo-strip">\n' + photos.map((u, i) => fig(u, i)).join('\n') + '\n        </div>';
+  } else if (variant === 'feature') {
+    const rest = photos.slice(1);
+    inner = '        <div class="photo-feature">\n' + fig(photos[0], 0, 'photo-feature-main') + '\n' +
+      (rest.length ? '          <div class="photo-thumbs">\n' + rest.map((u, i) => fig(u, i + 1)).join('\n') + '\n          </div>\n' : '') +
+      '        </div>';
+  } else if (variant === 'collage') {
+    inner = '        <div class="photo-collage">\n' + photos.map((u, i) => fig(u, i, i === 0 ? 'photo-collage-main' : '')).join('\n') + '\n        </div>';
+  } else if (variant === 'masonry') {
+    inner = '        <div class="photo-grid photo-masonry">\n' + photos.map((u, i) => fig(u, i)).join('\n') + '\n        </div>';
+  } else {
+    inner = '        <div class="photo-grid">\n' + photos.map((u, i) => fig(u, i)).join('\n') + '\n        </div>';
   }
   return (
-    '      <section class="block" id="services">\n' +
-    '        <h2>Услуги и цены</h2>\n' +
-    html.join('\n') + '\n' +
+    '      <section class="block photos-' + variant + '" id="photos">\n' +
+    '        <h2 data-reveal>Фото</h2>\n' + inner + '\n' +
     '      </section>'
   );
 }
@@ -173,80 +308,71 @@ function renderReviewCard(r) {
       (date ? '<span>' + e(date) + '</span>' : '') + '</footer>'
     : '';
   return (
-    '        <blockquote class="review-card">\n' +
+    '        <blockquote class="review-card" data-reveal>\n' +
     '          <p class="review-text">' + e(text) + '</p>' + author + '\n' +
     '        </blockquote>'
   );
 }
 
-function renderReviewsSection(c) {
+function renderReviewsSection(c, layout) {
   const reviews = (c.reviews || []).filter(Boolean);
   if (!reviews.length) return '';
+  const variant = layout.reviews;
   const cards = reviews.map(renderReviewCard).join('\n');
   const note = c.reviewsNote
     ? '\n        <p class="block-note">' + e(c.reviewsNote) + '</p>'
     : '';
+  const wrapClass = variant === 'slider' ? 'review-slider' : variant === 'stack' ? 'review-stack' : variant === 'masonry' ? 'review-grid review-masonry' : variant === 'quotes' ? 'review-grid review-quotes' : 'review-grid';
   return (
-    '      <section class="block" id="reviews">\n' +
-    '        <h2>Отзывы клиентов</h2>\n' +
-    '        <div class="review-grid">\n' + cards + '\n        </div>' + note + '\n' +
+    '      <section class="block reviews-' + variant + '" id="reviews">\n' +
+    '        <h2 data-reveal>Отзывы клиентов</h2>\n' +
+    '        <div class="' + wrapClass + '">\n' + cards + '\n        </div>' + note + '\n' +
     '      </section>'
   );
 }
 
-function renderContactsSection(c) {
+function renderContactsSection(c, layout) {
   const rows = [];
-
   if (c.address) {
-    const note = c.addressNote
-      ? '<br><span class="service-desc">' + e(c.addressNote) + '</span>'
-      : '';
+    const note = c.addressNote ? '<br><span class="service-desc">' + e(c.addressNote) + '</span>' : '';
     rows.push(
-      '          <div class="contact-row">\n' +
+      '          <div class="contact-row" data-reveal>\n' +
       '            <span class="contact-label">Адрес</span>\n' +
       '            <span class="contact-value">' + e(c.address) + note + '</span>\n' +
       '          </div>'
     );
   }
-
   const phones = (c.phones || []).filter(p => p && p.display);
   if (phones.length) {
     const items = phones.map(p => {
-      if (p.href) {
-        return '              <li><a href="' + e(p.href) + '">' + e(p.display) + '</a></li>';
-      }
+      if (p.href) return '              <li><a href="' + e(p.href) + '">' + e(p.display) + '</a></li>';
       return '              <li>' + e(p.display) + '</li>';
     }).join('\n');
     rows.push(
-      '          <div class="contact-row">\n' +
+      '          <div class="contact-row" data-reveal>\n' +
       '            <span class="contact-label">Телефон</span>\n' +
       '            <ul class="contact-list">\n' + items + '\n            </ul>\n' +
       '          </div>'
     );
   }
-
   if (c.hours) {
-    const note = c.hoursNote
-      ? '<br><span class="service-desc">' + e(c.hoursNote) + '</span>'
-      : '';
+    const note = c.hoursNote ? '<br><span class="service-desc">' + e(c.hoursNote) + '</span>' : '';
     rows.push(
-      '          <div class="contact-row">\n' +
+      '          <div class="contact-row" data-reveal>\n' +
       '            <span class="contact-label">Часы работы</span>\n' +
       '            <span class="contact-value">' + e(c.hours) + note + '</span>\n' +
       '          </div>'
     );
   }
-
   if (c.booking && c.booking.url) {
     rows.push(
-      '          <div class="contact-row">\n' +
+      '          <div class="contact-row" data-reveal>\n' +
       '            <span class="contact-label">Онлайн-запись</span>\n' +
       '            <span class="contact-value"><a href="' + e(c.booking.url) +
       '" target="_blank" rel="noopener">' + e(c.booking.label || 'Записаться онлайн') + '</a></span>\n' +
       '          </div>'
     );
   }
-
   const socials = (c.socials || []).filter(s => s && s.url);
   if (socials.length) {
     const items = socials.map(s =>
@@ -255,50 +381,144 @@ function renderContactsSection(c) {
       '>' + e(s.label) + '</a></li>'
     ).join('\n');
     rows.push(
-      '          <div class="contact-row">\n' +
+      '          <div class="contact-row" data-reveal>\n' +
       '            <span class="contact-label">' + (socials.some(s => s.label === 'ВКонтакте' || s.label === 'WhatsApp') ? 'Соцсети и мессенджеры' : 'Контакты') + '</span>\n' +
       '            <ul class="contact-list">\n' + items + '\n            </ul>\n' +
       '          </div>'
     );
   }
-
-  if (c.contactsNote) {
-    rows.push('          <p class="block-note">' + e(c.contactsNote) + '</p>');
+  if (c.contactsNote) rows.push('          <p class="block-note" data-reveal>' + e(c.contactsNote) + '</p>');
+  const variant = layout.contacts;
+  const body = rows.join('\n');
+  if (variant === 'split') {
+    const phone = phones[0];
+    return (
+      '      <section class="block contacts-split" id="contacts">\n' +
+      '        <h2 data-reveal>Контакты</h2>\n' +
+      '        <div class="contacts-split-grid">\n' +
+      '          <div class="contacts-card">\n' + body + '\n          </div>\n' +
+      '          <aside class="contacts-aside" data-reveal style="--reveal-delay:120ms">\n' +
+      '            <p class="contacts-aside-title">' + e(c.name) + '</p>\n' +
+      '            <p>' + e(c.address || '') + '</p>\n' +
+      '            <p>' + e(c.hours || '') + '</p>\n' +
+      (phone ? '            <a class="btn btn-primary" href="' + e(phone.href || '#') + '">Позвонить</a>\n' : '') +
+      '          </aside>\n' +
+      '        </div>\n' +
+      '      </section>'
+    );
   }
-
+  if (variant === 'plain') {
+    return (
+      '      <section class="block contacts-plain" id="contacts">\n' +
+      '        <h2 data-reveal>Контакты</h2>\n' +
+      '        <div class="contacts-plain-list">\n' + body + '\n        </div>\n' +
+      '      </section>'
+    );
+  }
+  if (variant === 'banner') {
+    return (
+      '      <section class="block contacts-banner" id="contacts">\n' +
+      '        <div class="contacts-banner-inner">\n' +
+      '          <h2 data-reveal>Контакты</h2>\n' +
+      '          <div class="contacts-banner-grid">\n' + body + '\n          </div>\n' +
+      '        </div>\n' +
+      '      </section>'
+    );
+  }
   return (
-    '      <section class="block" id="contacts">\n' +
-    '        <h2>Контакты</h2>\n' +
-    '        <div class="contacts-card">\n' + rows.join('\n') + '\n        </div>\n' +
+    '      <section class="block contacts-card-section" id="contacts">\n' +
+    '        <h2 data-reveal>Контакты</h2>\n' +
+    '        <div class="contacts-card">\n' + body + '\n        </div>\n' +
     '      </section>'
   );
 }
 
+function renderFooterContacts(c) {
+  const parts = [];
+  const phones = (c.phones || []).filter(p => p && p.display);
+  if (phones.length) {
+    const items = phones.map(p => {
+      const text = e(p.display);
+      return p.href ? '<a href="' + e(p.href) + '">' + text + '</a>' : text;
+    }).join('<br>');
+    parts.push('<p>' + items + '</p>');
+  }
+  if (c.address) parts.push('<p>' + e(c.address) + '</p>');
+  if (c.hours) parts.push('<p>' + e(c.hours) + '</p>');
+  return parts.join('\n          ');
+}
+
+function renderFooter(c, layout) {
+  const nav = [
+    ['#about', 'О компании'],
+    ['#services', 'Услуги и цены'],
+    ['#photos', 'Фото'],
+    ['#reviews', 'Отзывы'],
+    ['#contacts', 'Контакты']
+  ].map(([href, label]) => '            <a href="' + href + '">' + label + '</a>').join('\n');
+  return (
+    '  <footer class="site-footer footer-' + layout.footer + '">\n' +
+    '    <div class="container">\n' +
+    '      <div class="footer-grid">\n' +
+    '        <div class="footer-col footer-brand">\n' +
+    '          <strong>' + e(c.name) + '</strong>\n' +
+    '          <p>' + e(c.niche) + ' · ' + e(c.city) + '</p>\n' +
+    '          <p>' + e(c.heroTagline || '') + '</p>\n' +
+    '        </div>\n' +
+    '        <div class="footer-col">\n' +
+    '          <h4>Разделы</h4>\n' +
+    '          <nav class="footer-nav" aria-label="Разделы страницы">\n' + nav + '\n          </nav>\n' +
+    '        </div>\n' +
+    '        <div class="footer-col footer-contact">\n' +
+    '          <h4>Контакты</h4>\n' +
+    '          ' + renderFooterContacts(c) + '\n' +
+    '        </div>\n' +
+    '      </div>\n' +
+    '      <div class="footer-bottom">\n' +
+    '        <p><strong>Демо-концепт.</strong> Это демонстрационная страница, а не официальный сайт организации.</p>\n' +
+    '        <p><a href="' + e(c.sourceUrl) + '" target="_blank" rel="noopener">Карточка организации в 2ГИС</a></p>\n' +
+    '      </div>\n' +
+    '    </div>\n' +
+    '  </footer>'
+  );
+}
+
+function renderModal() {
+  return (
+    '  <dialog class="service-modal" id="service-modal" aria-labelledby="service-modal-title">\n' +
+    '    <div class="service-modal-body">\n' +
+    '      <button class="service-modal-close" type="button" aria-label="Закрыть">×</button>\n' +
+    '      <h3 class="service-modal-title" id="service-modal-title"></h3>\n' +
+    '      <p class="service-modal-meta" hidden></p>\n' +
+    '      <p class="service-modal-text"></p>\n' +
+    '    </div>\n' +
+    '  </dialog>'
+  );
+}
+
 function renderPage(template, c) {
+  const layout = LAYOUTS[c.slug] || DEFAULT_LAYOUT;
   const title = c.name + ' — ' + c.niche + ', ' + c.city + ' | Демо-концепт';
-  const brandMark = (c.name || '•').trim().charAt(0).toUpperCase();
+  const sections = {
+    services: renderServicesSection(c, layout),
+    photos: renderPhotoSection(c, layout),
+    reviews: renderReviewsSection(c, layout),
+    contacts: renderContactsSection(c, layout)
+  };
+  const ordered = layout.order.map(key => sections[key]).filter(Boolean).join('\n\n');
   const values = {
     '{{TITLE}}': e(title),
     '{{CSS_PATH}}': '../styles.css',
     '{{THEME_CSS_PATH}}': '../themes/' + c.slug + '.css',
     '{{SLUG}}': e(c.slug),
-    '{{NICHE}}': e(c.niche),
-    '{{CITY}}': e(c.city),
-    '{{NAME}}': e(c.name),
-    '{{BRAND_MARK}}': e(brandMark),
-    '{{HEADER_CTA}}': renderHeaderCta(c),
-    '{{ORG_TYPE}}': c.orgType ? '\n        <p class="org-type">' + e(c.orgType) + '</p>' : '',
-    '{{RATING}}': renderRating(c),
-    '{{HERO_TAGLINE}}': e(c.heroTagline || ''),
-    '{{HERO_ACTIONS}}': renderActions(c),
-    '{{HERO_NOTE}}': '',
-    '{{SERVICES_SECTION}}': renderServicesSection(c),
-    '{{PHOTOS_SECTION}}': renderPhotoSection(c),
-    '{{REVIEWS_SECTION}}': renderReviewsSection(c),
-    '{{CONTACTS_SECTION}}': renderContactsSection(c),
-    '{{FOOTER_CONTACTS}}': renderFooterContacts(c),
-    '{{FOOTER_TAGLINE}}': e(c.heroTagline || ''),
-    '{{SOURCE_URL}}': e(c.sourceUrl)
+    '{{HEADER}}': renderHeader(c, layout),
+    '{{HERO}}': renderHero(c, layout),
+    '{{SECTIONS}}': ordered,
+    '{{FOOTER}}': renderFooter(c, layout),
+    '{{MODAL}}': renderModal(),
+    '{{BODY_CLASSES}}': 'theme-' + e(c.slug) + ' layout-' + e(c.slug) +
+      ' header-' + layout.header + ' hero-' + layout.hero +
+      ' footer-' + layout.footer
   };
   let html = injectBuildBits(template);
   for (const [token, value] of Object.entries(values)) {
@@ -319,7 +539,7 @@ function getSlugsFromCsv() {
 
 function renderIndex(template, items) {
   const cards = items.map(c =>
-    '          <a class="demo-card" href="' + e(c.slug) + '/index.html">' +
+    '          <a class="demo-card" data-reveal href="' + e(c.slug) + '/index.html">' +
     '<h3>' + e(c.name) + '</h3>' +
     '<span>' + e(c.niche) + ' · ' + e(c.city) + '</span>' +
     '</a>'
@@ -352,9 +572,9 @@ function main() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(DIST_DIR, { recursive: true });
   fs.writeFileSync(path.join(DIST_DIR, 'styles.css'), styles);
-  const ratingScript = path.join(TEMPLATE_DIR, 'rating.js');
-  if (fs.existsSync(ratingScript)) {
-    fs.copyFileSync(ratingScript, path.join(DIST_DIR, 'rating.js'));
+  for (const script of ['rating.js', 'reveal.js', 'modal.js']) {
+    const src = path.join(TEMPLATE_DIR, script);
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST_DIR, script));
   }
   copyThemes();
 

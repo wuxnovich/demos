@@ -1,0 +1,50 @@
+body.theme-a-a-studiya-krasoty {
+  --bg: #e8e5df;
+  --surface: #f7f5f1;
+  --text: #111111;
+  --muted: #6b6b6b;
+  --accent: #111111;
+  --accent-2: #111111;
+  --on-accent: #ffffff;
+  --line: #cfcbc3;
+  --radius: 2px;
+  --btn-radius: 2px;
+  --photo-radius: 2px;
+  --mark-radius: 0px;
+  --font-head: Arial, "Segoe UI", sans-serif;
+  --head-weight: 700;
+  --head-tracking: 0.02em;
+  --head-transform: uppercase;
+  --header-bg: #e8e5df;
+  --header-text: #111111;
+  --header-line: rgba(17, 17, 17, 0.14);
+  --hero-bg: #e8e5df;
+  --hero-text: #111111;
+  --hero-muted: #555555;
+  --hero-eyebrow: #111111;
+  --footer-bg: #111111;
+  --footer-text: #e8e8e8;
+  --footer-heading: #ffffff;
+  --footer-line: rgba(255, 255, 255, 0.2);
+  --secondary-bg: #f7f5f1;
+  --secondary-text: #111111;
+  --star: #111111;
+  --review-border: 1px solid #111111;
+  --reveal-y: 16px;
+  --reveal-scale: 0.96;
+  --reveal-dur: 650ms;
+}
+
+body.theme-a-a-studiya-krasoty .hero { border-bottom: 1px solid #111; }
+body.theme-a-a-studiya-krasoty h1 { font-size: clamp(36px, 9vw, 64px); letter-spacing: 0.04em; }
+body.theme-a-a-studiya-krasoty h2 { border-top: 1px solid #111; padding-top: 14px; }
+body.theme-a-a-studiya-krasoty .service-group { border: 1px solid #111; }
+body.theme-a-a-studiya-krasoty .btn { text-transform: uppercase; letter-spacing: 0.08em; }
+body.theme-a-a-studiya-krasoty .photo-grid figure { filter: grayscale(0.15); }
+
+/* Уникальный фон страницы */
+body.theme-a-a-studiya-krasoty {
+  --bg-pattern: repeating-linear-gradient(45deg, rgba(17,17,17,.06) 0 1px, transparent 1px 14px), linear-gradient(135deg, #e8e5df 0%, #d8d3c9 100%);
+  --bg-size: auto;
+}
+body.theme-a-a-studiya-krasoty .block h2 { position: relative; }

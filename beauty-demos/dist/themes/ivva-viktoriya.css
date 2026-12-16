@@ -1,0 +1,47 @@
+body.theme-ivva-viktoriya {
+  --bg: #eee4d4;
+  --surface: #f9f4eb;
+  --text: #2b241d;
+  --muted: #74695d;
+  --accent: #b85c38;
+  --accent-2: #84402a;
+  --on-accent: #ffffff;
+  --line: #e6dfd2;
+  --radius: 16px;
+  --btn-radius: 999px;
+  --photo-radius: 14px;
+  --mark-radius: 14px;
+  --font-head: "Palatino Linotype", Georgia, serif;
+  --head-weight: 400;
+  --head-tracking: 0.01em;
+  --head-transform: none;
+  --header-bg: #3f4a37;
+  --header-text: #f7f4ee;
+  --header-line: rgba(247, 244, 238, 0.15);
+  --hero-bg: linear-gradient(135deg, #e8e4d3 0%, #eee4d4 55%, #f3e2d5 100%);
+  --hero-text: #2b241d;
+  --hero-muted: #5e5347;
+  --hero-eyebrow: #a54f2e;
+  --footer-bg: #3f4a37;
+  --footer-text: #e9e6da;
+  --footer-heading: #f0b998;
+  --footer-line: rgba(255, 255, 255, 0.15);
+  --secondary-bg: transparent;
+  --secondary-text: #84402a;
+  --star: #d29b45;
+  --review-border: 4px solid #b85c38;
+  --reveal-y: 24px;
+  --reveal-blur: 5px;
+  --reveal-dur: 780ms;
+}
+
+body.theme-ivva-viktoriya h2 { display: inline-block; background: #efe6d8; padding: 4px 16px; border-radius: 4px; }
+body.theme-ivva-viktoriya .service-group { border-left: 5px solid #3f4a37; }
+body.theme-ivva-viktoriya .review-card::before { content: "❝"; display: block; color: #b85c38; font-size: 28px; line-height: 0.6; }
+
+/* Уникальный фон страницы */
+body.theme-ivva-viktoriya {
+  --bg-pattern: radial-gradient(circle at 85% 12%, rgba(63,74,55,.2), transparent 40%), linear-gradient(145deg, #eee4d4 0%, #e2d2bd 100%);
+  --bg-size: auto;
+}
+body.theme-ivva-viktoriya .block h2 { position: relative; }

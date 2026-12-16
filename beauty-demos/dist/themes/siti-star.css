@@ -1,0 +1,47 @@
+body.theme-siti-star {
+  --bg: #dfeaf5;
+  --surface: #f3f8fc;
+  --text: #18293b;
+  --muted: #5f6f81;
+  --accent: #2f6fb0;
+  --accent-2: #1f4f83;
+  --on-accent: #ffffff;
+  --line: #dce4ec;
+  --radius: 12px;
+  --btn-radius: 8px;
+  --photo-radius: 10px;
+  --mark-radius: 8px;
+  --font-head: Tahoma, "Segoe UI", sans-serif;
+  --head-weight: 700;
+  --head-tracking: -0.01em;
+  --head-transform: none;
+  --header-bg: #1f3a55;
+  --header-text: #f3f6f9;
+  --header-line: rgba(243, 246, 249, 0.15);
+  --hero-bg: linear-gradient(120deg, #dce8f4 0%, #dfeaf5 65%);
+  --hero-text: #18293b;
+  --hero-muted: #3f5266;
+  --hero-eyebrow: #2f6fb0;
+  --footer-bg: #1f3a55;
+  --footer-text: #e1e9f1;
+  --footer-heading: #9fc3e8;
+  --footer-line: rgba(255, 255, 255, 0.14);
+  --secondary-bg: #ffffff;
+  --secondary-text: #1f4f83;
+  --star: #e8a33d;
+  --review-border: 4px solid #2f6fb0;
+  --reveal-x: -24px;
+  --reveal-y: 0px;
+  --reveal-dur: 680ms;
+}
+
+body.theme-siti-star h2 { color: #1f3a55; border-left: 6px solid var(--accent); padding-left: 12px; }
+body.theme-siti-star .service-group { border-left: 1px solid #dce4ec; }
+body.theme-siti-star .review-card { background: #f8fbff; }
+
+/* Уникальный фон страницы */
+body.theme-siti-star {
+  --bg-pattern: repeating-linear-gradient(135deg, rgba(47,111,176,.08) 0 1px, transparent 1px 20px), linear-gradient(120deg, #dfeaf5 0%, #cfdff0 100%);
+  --bg-size: auto;
+}
+body.theme-siti-star .block h2 { position: relative; }

@@ -1,0 +1,48 @@
+body.theme-gulya-style {
+  --bg: #efe4fa;
+  --surface: #faf6ff;
+  --text: #221a33;
+  --muted: #6e6484;
+  --accent: #8a5ad6;
+  --accent-2: #5f3aa8;
+  --on-accent: #ffffff;
+  --line: #e9e1f7;
+  --radius: 28px;
+  --btn-radius: 999px;
+  --photo-radius: 24px;
+  --mark-radius: 16px;
+  --font-head: Verdana, "Segoe UI", sans-serif;
+  --head-weight: 700;
+  --head-tracking: -0.02em;
+  --head-transform: none;
+  --header-bg: #3d266b;
+  --header-text: #f7f2ff;
+  --header-line: rgba(247, 242, 255, 0.16);
+  --hero-bg: radial-gradient(circle at 15% 20%, rgba(255, 190, 235, 0.65), transparent 46%), linear-gradient(135deg, #efe4ff 0%, #efe4fa 55%, #ffe9f6 100%);
+  --hero-text: #221a33;
+  --hero-muted: #584c70;
+  --hero-eyebrow: #7d4cc9;
+  --footer-bg: #3d266b;
+  --footer-text: #efe8ff;
+  --footer-heading: #ffc7ec;
+  --footer-line: rgba(255, 255, 255, 0.15);
+  --secondary-bg: #ffffff;
+  --secondary-text: #5f3aa8;
+  --star: #f0a93b;
+  --review-border: 4px solid #b48bea;
+  --reveal-y: 26px;
+  --reveal-blur: 8px;
+  --reveal-dur: 820ms;
+}
+
+body.theme-gulya-style h2 { background: linear-gradient(90deg, #8a5ad6, #d16bb6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.theme-gulya-style .service-group { box-shadow: 0 14px 34px rgba(138, 90, 214, 0.1); }
+body.theme-gulya-style .review-card { background: #fdfbff; }
+body.theme-gulya-style .brand-mark { box-shadow: 0 6px 16px rgba(138, 90, 214, 0.35); }
+
+/* Уникальный фон страницы */
+body.theme-gulya-style {
+  --bg-pattern: radial-gradient(circle at 15% 20%, rgba(255,190,235,.55), transparent 42%), radial-gradient(circle at 85% 75%, rgba(138,90,214,.22), transparent 40%);
+  --bg-size: auto;
+}
+body.theme-gulya-style .block h2 { position: relative; }

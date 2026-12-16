@@ -1,0 +1,47 @@
+body.theme-sava-beauty {
+  --bg: #fbdde7;
+  --surface: #fff3f7;
+  --text: #2a1b22;
+  --muted: #7d6470;
+  --accent: #d6457e;
+  --accent-2: #a82e5e;
+  --on-accent: #ffffff;
+  --line: #f3d9e2;
+  --radius: 24px;
+  --btn-radius: 999px;
+  --photo-radius: 20px;
+  --mark-radius: 50%;
+  --font-head: "Trebuchet MS", "Segoe UI", sans-serif;
+  --head-weight: 700;
+  --head-tracking: -0.01em;
+  --head-transform: none;
+  --header-bg: #fbdde7;
+  --header-text: #2a1b22;
+  --header-line: rgba(42, 27, 34, 0.12);
+  --hero-bg: linear-gradient(135deg, #ffe4ec 0%, #fbdde7 55%, #ffeef3 100%);
+  --hero-text: #2a1b22;
+  --hero-muted: #6b4a59;
+  --hero-eyebrow: #d6457e;
+  --footer-bg: #2a1b22;
+  --footer-text: #f6e6ec;
+  --footer-heading: #ff9dbc;
+  --footer-line: rgba(255, 255, 255, 0.14);
+  --secondary-bg: transparent;
+  --secondary-text: #a82e5e;
+  --star: #e9a13b;
+  --review-border: 4px solid #d6457e;
+  --reveal-y: 28px;
+  --reveal-dur: 720ms;
+}
+
+body.theme-sava-beauty h2 { display: inline-block; padding-bottom: 6px; border-bottom: 3px solid var(--accent); }
+body.theme-sava-beauty .service-group { box-shadow: 0 10px 26px rgba(214, 69, 126, 0.08); }
+body.theme-sava-beauty .review-card { background: #fff9fb; }
+body.theme-sava-beauty .site-header .brand-mark { box-shadow: 0 0 0 4px rgba(214, 69, 126, 0.16); }
+
+/* Уникальный фон страницы */
+body.theme-sava-beauty {
+  --bg-pattern: radial-gradient(circle at 15% 15%, rgba(255,255,255,.65), transparent 35%), linear-gradient(135deg, #fbdde7 0%, #f6c9d9 100%);
+  --bg-size: auto;
+}
+body.theme-sava-beauty .block h2 { position: relative; }

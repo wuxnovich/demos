@@ -1,0 +1,48 @@
+body.theme-mais-women-space {
+  --bg: #efe2d1;
+  --surface: #faf3ea;
+  --text: #2b2420;
+  --muted: #7b6d60;
+  --accent: #b07d4f;
+  --accent-2: #7f5732;
+  --on-accent: #ffffff;
+  --line: #e7dccd;
+  --radius: 14px;
+  --btn-radius: 999px;
+  --photo-radius: 8px;
+  --mark-radius: 50%;
+  --font-head: Georgia, "Times New Roman", serif;
+  --head-weight: 400;
+  --head-tracking: 0.02em;
+  --head-transform: none;
+  --header-bg: #efe2d1;
+  --header-text: #2b2420;
+  --header-line: rgba(43, 36, 32, 0.14);
+  --hero-bg: linear-gradient(160deg, #e6d5c2 0%, #efe2d1 60%, #f3e7d8 100%);
+  --hero-text: #2b2420;
+  --hero-muted: #5c4e42;
+  --hero-eyebrow: #9a6a3f;
+  --footer-bg: #2b2420;
+  --footer-text: #eadfd2;
+  --footer-heading: #d8b48d;
+  --footer-line: rgba(255, 255, 255, 0.13);
+  --secondary-bg: transparent;
+  --secondary-text: #7f5732;
+  --star: #c89a56;
+  --review-border: 3px double #b07d4f;
+  --reveal-y: 20px;
+  --reveal-blur: 6px;
+  --reveal-dur: 800ms;
+}
+
+body.theme-mais-women-space .tabs .tab { text-transform: uppercase; letter-spacing: 0.1em; font-size: 11.5px; }
+body.theme-mais-women-space h2 { font-style: italic; }
+body.theme-mais-women-space .service-group { background: #fffcf7; border-style: double; border-width: 3px; }
+body.theme-mais-women-space .review-card { font-family: Georgia, serif; }
+
+/* Уникальный фон страницы */
+body.theme-mais-women-space {
+  --bg-pattern: repeating-linear-gradient(45deg, rgba(176,125,79,.1) 0 1px, transparent 1px 18px), linear-gradient(135deg, #efe2d1 0%, #e8d4be 100%);
+  --bg-size: auto;
+}
+body.theme-mais-women-space .block h2 { position: relative; }

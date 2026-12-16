@@ -1,0 +1,46 @@
+body.theme-sky-lounge {
+  --bg: #deecfc;
+  --surface: #f3f9ff;
+  --text: #142033;
+  --muted: #61708a;
+  --accent: #3d8bfd;
+  --accent-2: #1f5fc4;
+  --on-accent: #ffffff;
+  --line: #dce8fb;
+  --radius: 20px;
+  --btn-radius: 999px;
+  --photo-radius: 18px;
+  --mark-radius: 50%;
+  --font-head: "Segoe UI", Roboto, Arial, sans-serif;
+  --head-weight: 700;
+  --head-tracking: -0.02em;
+  --head-transform: none;
+  --header-bg: #deecfc;
+  --header-text: #142033;
+  --header-line: rgba(20, 32, 51, 0.1);
+  --hero-bg: linear-gradient(180deg, #cfe3ff 0%, #deecfc 100%);
+  --hero-text: #142033;
+  --hero-muted: #44556f;
+  --hero-eyebrow: #3d8bfd;
+  --footer-bg: #142033;
+  --footer-text: #dbe7f7;
+  --footer-heading: #8bbaff;
+  --footer-line: rgba(255, 255, 255, 0.14);
+  --secondary-bg: #ffffff;
+  --secondary-text: #1f5fc4;
+  --star: #f2a93b;
+  --review-border: 4px solid #3d8bfd;
+  --reveal-y: 24px;
+  --reveal-dur: 700ms;
+}
+
+body.theme-sky-lounge h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 10px; border-radius: 2px; background: linear-gradient(90deg, #3d8bfd, #8fd3ff); }
+body.theme-sky-lounge .service-group { box-shadow: 0 8px 24px rgba(61, 139, 253, 0.08); }
+body.theme-sky-lounge .review-card { background: #f3f9ff; }
+
+/* Уникальный фон страницы */
+body.theme-sky-lounge {
+  --bg-pattern: radial-gradient(circle at 20% 15%, rgba(255,255,255,.8), transparent 35%), linear-gradient(180deg, #cfe3ff 0%, #deecfc 60%, #eaf3ff 100%);
+  --bg-size: auto;
+}
+body.theme-sky-lounge .block h2 { position: relative; }

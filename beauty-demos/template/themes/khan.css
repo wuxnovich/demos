@@ -1,6 +1,6 @@
 body.theme-khan {
-  --bg: #f7f2e8;
-  --surface: #fffdf8;
+  --bg: #efe4cd;
+  --surface: #fbf6ea;
   --text: #1e2a24;
   --muted: #736b5b;
   --accent: #c9a244;
@@ -31,6 +31,9 @@ body.theme-khan {
   --secondary-text: #f7f0df;
   --star: #e2bd63;
   --review-border: 4px solid var(--accent);
+  --reveal-y: 30px;
+  --reveal-dur: 800ms;
+  --reveal-scale: 0.98;
 }
 
 body.theme-khan .site-header .brand-mark {
@@ -71,7 +74,7 @@ body.theme-khan .service-price {
 }
 
 body.theme-khan .review-card {
-  background: #fffaf0;
+  background: #fbf6ea;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 16px;
 }
@@ -99,5 +102,12 @@ body.theme-khan .photo-grid figure {
 }
 
 body.theme-khan .contacts-card {
-  background: #fffaf0;
+  background: #fbf6ea;
 }
+
+/* Уникальный фон страницы */
+body.theme-khan {
+  --bg-pattern: radial-gradient(circle at 85% 10%, rgba(201,162,68,.32), transparent 40%), repeating-linear-gradient(45deg, rgba(18,36,29,.04) 0 2px, transparent 2px 12px);
+  --bg-size: auto;
+}
+body.theme-khan .block h2 { position: relative; }

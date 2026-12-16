@@ -1,0 +1,47 @@
+body.theme-place-of-nails {
+  --bg: #f4e0e8;
+  --surface: #fdf5f8;
+  --text: #241c21;
+  --muted: #786670;
+  --accent: #c25a86;
+  --accent-2: #963b62;
+  --on-accent: #ffffff;
+  --line: #eedde5;
+  --radius: 22px;
+  --btn-radius: 999px;
+  --photo-radius: 20px;
+  --mark-radius: 50%;
+  --font-head: "Segoe UI", Roboto, Arial, sans-serif;
+  --head-weight: 700;
+  --head-tracking: -0.01em;
+  --head-transform: none;
+  --header-bg: #1f1a1d;
+  --header-text: #faf6f8;
+  --header-line: rgba(250, 246, 248, 0.14);
+  --hero-bg: radial-gradient(circle at 18% 22%, rgba(240, 187, 208, 0.6), transparent 46%), linear-gradient(135deg, #f4e6ec 0%, #f4e0e8 60%, #f7ecf1 100%);
+  --hero-text: #241c21;
+  --hero-muted: #5c4a53;
+  --hero-eyebrow: #b04a76;
+  --footer-bg: #1f1a1d;
+  --footer-text: #eee2e8;
+  --footer-heading: #f2a8c6;
+  --footer-line: rgba(255, 255, 255, 0.14);
+  --secondary-bg: #ffffff;
+  --secondary-text: #963b62;
+  --star: #eba64d;
+  --review-border: 4px solid #d78aad;
+  --reveal-y: 22px;
+  --reveal-blur: 6px;
+  --reveal-dur: 780ms;
+}
+
+body.theme-place-of-nails h2 { display: inline-block; padding: 4px 18px; background: #f4e1ea; border-radius: 999px; }
+body.theme-place-of-nails .service-group { box-shadow: 0 12px 30px rgba(194, 90, 134, 0.1); }
+body.theme-place-of-nails .review-card { background: #fffafc; }
+
+/* Уникальный фон страницы */
+body.theme-place-of-nails {
+  --bg-pattern: radial-gradient(circle at 20% 25%, rgba(240,187,208,.55), transparent 45%), radial-gradient(circle at 80% 80%, rgba(31,26,29,.08), transparent 40%);
+  --bg-size: auto;
+}
+body.theme-place-of-nails .block h2 { position: relative; }

@@ -1,0 +1,48 @@
+body.theme-sa-beauty {
+  --bg: #e8e9d8;
+  --surface: #f7f5ec;
+  --text: #13271f;
+  --muted: #6b766a;
+  --accent: #1f6b55;
+  --accent-2: #134434;
+  --on-accent: #ffffff;
+  --line: #d9d6c5;
+  --radius: 18px;
+  --btn-radius: 12px;
+  --photo-radius: 16px;
+  --mark-radius: 50%;
+  --font-head: Georgia, "Times New Roman", serif;
+  --head-weight: 700;
+  --head-tracking: 0;
+  --head-transform: none;
+  --header-bg: #0f2a22;
+  --header-text: #f4f1e8;
+  --header-line: rgba(244, 241, 232, 0.16);
+  --hero-bg: radial-gradient(circle at 85% 20%, rgba(214, 188, 120, 0.3), transparent 44%), linear-gradient(140deg, #0f2a22 0%, #1b4336 65%, #245443 100%);
+  --hero-text: #f4f1e8;
+  --hero-muted: #d3d3c1;
+  --hero-eyebrow: #e0c283;
+  --footer-bg: #0f2a22;
+  --footer-text: #e5e2d4;
+  --footer-heading: #e0c283;
+  --footer-line: rgba(255, 255, 255, 0.14);
+  --secondary-bg: transparent;
+  --secondary-text: #f4f1e8;
+  --star: #e0c283;
+  --review-border: 4px solid #1f6b55;
+  --reveal-x: 26px;
+  --reveal-y: 0px;
+  --reveal-dur: 720ms;
+}
+
+body.theme-sa-beauty .service-group { border-top: 3px solid var(--accent); }
+body.theme-sa-beauty .service-price { font-family: Georgia, serif; }
+body.theme-sa-beauty .review-card { background: #fffcf2; }
+body.theme-sa-beauty .site-header .brand-mark { border: 1px solid rgba(244, 241, 232, 0.4); }
+
+/* Уникальный фон страницы */
+body.theme-sa-beauty {
+  --bg-pattern: radial-gradient(circle at 85% 20%, rgba(214,188,120,.3), transparent 42%), linear-gradient(140deg, #e8e9d8 0%, #d8dcc0 100%);
+  --bg-size: auto;
+}
+body.theme-sa-beauty .block h2 { position: relative; }

@@ -1,0 +1,46 @@
+body.theme-shuga-hus {
+  --bg: #f3e5d2;
+  --surface: #fbf4eb;
+  --text: #2e2118;
+  --muted: #7c6a5c;
+  --accent: #a86a3d;
+  --accent-2: #7c4a25;
+  --on-accent: #ffffff;
+  --line: #ecdfce;
+  --radius: 22px;
+  --btn-radius: 14px;
+  --photo-radius: 18px;
+  --mark-radius: 50%;
+  --font-head: Georgia, "Times New Roman", serif;
+  --head-weight: 400;
+  --head-tracking: 0.01em;
+  --head-transform: none;
+  --header-bg: #3a2a1f;
+  --header-text: #fbf6ef;
+  --header-line: rgba(251, 246, 239, 0.15);
+  --hero-bg: linear-gradient(160deg, #f1e2cf 0%, #f3e5d2 60%, #f5e9d9 100%);
+  --hero-text: #2e2118;
+  --hero-muted: #5f4f42;
+  --hero-eyebrow: #a86a3d;
+  --footer-bg: #3a2a1f;
+  --footer-text: #f0e3d3;
+  --footer-heading: #e0b78f;
+  --footer-line: rgba(255, 255, 255, 0.15);
+  --secondary-bg: transparent;
+  --secondary-text: #7c4a25;
+  --star: #c99a4f;
+  --review-border: 4px solid #a86a3d;
+  --reveal-y: 26px;
+  --reveal-dur: 750ms;
+}
+
+body.theme-shuga-hus h2 { font-style: italic; border-bottom: 1px dashed #c9ab88; padding-bottom: 8px; }
+body.theme-shuga-hus .service-group { background: #fffdf9; box-shadow: 0 8px 22px rgba(58, 42, 31, 0.07); }
+body.theme-shuga-hus .review-card { background: #fffbf5; font-family: Georgia, serif; }
+
+/* Уникальный фон страницы */
+body.theme-shuga-hus {
+  --bg-pattern: radial-gradient(circle at 82% 18%, rgba(168,106,61,.24), transparent 40%), repeating-linear-gradient(45deg, rgba(58,42,31,.04) 0 1px, transparent 1px 14px);
+  --bg-size: auto;
+}
+body.theme-shuga-hus .block h2 { position: relative; }

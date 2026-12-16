@@ -1,0 +1,49 @@
+body.theme-aesthetics {
+  --bg: #efe0de;
+  --surface: #faf3f2;
+  --text: #1c1b1a;
+  --muted: #77726c;
+  --accent: #b76e79;
+  --accent-2: #8d4c57;
+  --on-accent: #ffffff;
+  --line: #e3ded8;
+  --radius: 0px;
+  --btn-radius: 0px;
+  --photo-radius: 0px;
+  --mark-radius: 0px;
+  --font-head: "Segoe UI", Roboto, Arial, sans-serif;
+  --head-weight: 300;
+  --head-tracking: 0.06em;
+  --head-transform: uppercase;
+  --header-bg: #1c1b1a;
+  --header-text: #f5f3f0;
+  --header-line: rgba(245, 243, 240, 0.16);
+  --hero-bg: #efe0de;
+  --hero-text: #1c1b1a;
+  --hero-muted: #55504b;
+  --hero-eyebrow: #b76e79;
+  --footer-bg: #1c1b1a;
+  --footer-text: #e7e3de;
+  --footer-heading: #d7a4ac;
+  --footer-line: rgba(255, 255, 255, 0.16);
+  --secondary-bg: transparent;
+  --secondary-text: #8d4c57;
+  --star: #b76e79;
+  --review-border: 1px solid #b76e79;
+  --reveal-x: 30px;
+  --reveal-y: 0px;
+  --reveal-dur: 700ms;
+}
+
+body.theme-aesthetics h1 { font-weight: 300; letter-spacing: 0.08em; }
+body.theme-aesthetics h2 { border-bottom: 1px solid #1c1b1a; padding-bottom: 10px; }
+body.theme-aesthetics .service-group { border: 1px solid #1c1b1a; }
+body.theme-aesthetics .service-list li { border-top-color: #d9d3cc; }
+body.theme-aesthetics .review-card { padding-left: 24px; }
+
+/* Уникальный фон страницы */
+body.theme-aesthetics {
+  --bg-pattern: radial-gradient(circle at 18% 20%, rgba(183,110,121,.24), transparent 42%), radial-gradient(circle at 84% 72%, rgba(28,27,26,.08), transparent 36%);
+  --bg-size: auto;
+}
+body.theme-aesthetics .block h2 { position: relative; }

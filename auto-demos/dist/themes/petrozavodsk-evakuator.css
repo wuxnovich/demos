@@ -44,9 +44,11 @@ body.theme-petrozavodsk-evakuator .site-header .tab {
   text-transform: uppercase;
 }
 
-body.theme-petrozavodsk-evakuator .site-header .tab:hover {
-  color: #ffd200;
-  border-bottom-color: #ffd200;
+@media (hover: hover) {
+  body.theme-petrozavodsk-evakuator .site-header .tab:hover {
+    color: #ffd200;
+    border-bottom-color: #ffd200;
+  }
 }
 
 body.theme-petrozavodsk-evakuator .hero h1 {
@@ -89,12 +91,14 @@ body.theme-petrozavodsk-evakuator .contacts-card {
   box-shadow: 4px 4px 0 #111111;
 }
 
-body.theme-petrozavodsk-evakuator .btn-primary:hover {
-  background: #e6bf00;
-}
+@media (hover: hover) {
+  body.theme-petrozavodsk-evakuator .btn-primary:hover {
+    background: #e6bf00;
+  }
 
-body.theme-petrozavodsk-evakuator .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
+  body.theme-petrozavodsk-evakuator .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
 }
 
 body.theme-petrozavodsk-evakuator .contacts-card a,

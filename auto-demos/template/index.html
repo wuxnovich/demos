@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- BUILD:ROBOTS -->
   <title>Демо-страницы для локальных бизнесов</title>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="{{CSS_PATH}}">
 </head>
 <body class="theme-index">
@@ -25,15 +26,15 @@
   <main>
     <section class="hero" id="about">
       <div class="container hero-inner">
-        <p class="eyebrow">Демо-концепты</p>
-        <h1>Демо-страницы для локальных бизнесов</h1>
-        <p class="tagline">Демонстрационные концепты страниц для локальных бизнесов.</p>
+        <p class="eyebrow" data-reveal>Демо-концепты</p>
+        <h1 data-reveal style="--reveal-delay:80ms">Демо-страницы для локальных бизнесов</h1>
+        <p class="tagline" data-reveal style="--reveal-delay:200ms">Демонстрационные концепты страниц для локальных бизнесов.</p>
       </div>
     </section>
 
     <div class="container content">
       <section class="block">
-        <h2>Выберите демо</h2>
+        <h2 data-reveal>Выберите демо</h2>
         <div class="demo-list">
           {{LIST_ITEMS}}
         </div>
@@ -48,5 +49,6 @@
       </div>
     </div>
   </footer>
+  <script src="reveal.js" defer></script>
 </body>
 </html>

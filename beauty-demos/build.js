@@ -41,24 +41,24 @@ function injectBuildBits(html) {
 // вид услуг, фото, отзывов, контактов и подвала.
 const LAYOUTS = {
   'a-a-studiya-krasoty': { header: 'classic', hero: 'editorial', order: ['services', 'photos', 'reviews', 'contacts'], services: 'table', photos: 'grid', reviews: 'quotes', contacts: 'split', footer: 'columns' },
-  'aesthetics': { header: 'centered', hero: 'center', order: ['photos', 'services', 'reviews', 'contacts'], services: 'cards', photos: 'masonry', reviews: 'grid', contacts: 'card', footer: 'centered' },
+  'aesthetics': { header: 'centered', hero: 'center', order: ['services', 'photos', 'reviews', 'contacts'], services: 'cards', photos: 'masonry', reviews: 'grid', contacts: 'card', footer: 'centered' },
   'aurora': { header: 'split', hero: 'split', order: ['services', 'reviews', 'photos', 'contacts'], services: 'columns', photos: 'feature', reviews: 'slider', contacts: 'banner', footer: 'band' },
   'barbershop-parikmakherskaya': { header: 'classic', hero: 'banner', order: ['services', 'photos', 'contacts', 'reviews'], services: 'list', photos: 'strip', reviews: 'stack', contacts: 'plain', footer: 'compact' },
-  'belle': { header: 'centered', hero: 'editorial', order: ['photos', 'reviews', 'services', 'contacts'], services: 'accordion', photos: 'collage', reviews: 'quotes', contacts: 'card', footer: 'centered' },
+  'belle': { header: 'centered', hero: 'editorial', order: ['services', 'reviews', 'photos', 'contacts'], services: 'accordion', photos: 'collage', reviews: 'quotes', contacts: 'card', footer: 'centered' },
   'byuti-studiya': { header: 'split', hero: 'center', order: ['services', 'photos', 'reviews', 'contacts'], services: 'cards', photos: 'grid', reviews: 'masonry', contacts: 'split', footer: 'columns' },
   'fixstyle-lounge': { header: 'minimal', hero: 'split', order: ['services', 'reviews', 'contacts', 'photos'], services: 'table', photos: 'strip', reviews: 'grid', contacts: 'banner', footer: 'band' },
-  'gulya-style': { header: 'classic', hero: 'center', order: ['reviews', 'photos', 'services', 'contacts'], services: 'compact', photos: 'masonry', reviews: 'slider', contacts: 'card', footer: 'compact' },
+  'gulya-style': { header: 'classic', hero: 'center', order: ['reviews', 'services', 'photos', 'contacts'], services: 'compact', photos: 'masonry', reviews: 'slider', contacts: 'card', footer: 'compact' },
   'ivva-viktoriya': { header: 'centered', hero: 'split', order: ['services', 'photos', 'reviews', 'contacts'], services: 'columns', photos: 'feature', reviews: 'stack', contacts: 'split', footer: 'columns' },
-  'khan': { header: 'classic', hero: 'banner', order: ['photos', 'services', 'reviews', 'contacts'], services: 'accordion', photos: 'collage', reviews: 'quotes', contacts: 'card', footer: 'band' },
-  'kraski': { header: 'split', hero: 'editorial', order: ['photos', 'services', 'reviews', 'contacts'], services: 'cards', photos: 'grid', reviews: 'masonry', contacts: 'banner', footer: 'centered' },
-  'mais-women-space': { header: 'centered', hero: 'editorial', order: ['photos', 'services', 'reviews', 'contacts'], services: 'list', photos: 'feature', reviews: 'quotes', contacts: 'split', footer: 'compact' },
+  'khan': { header: 'classic', hero: 'banner', order: ['services', 'photos', 'reviews', 'contacts'], services: 'accordion', photos: 'collage', reviews: 'quotes', contacts: 'card', footer: 'band' },
+  'kraski': { header: 'split', hero: 'editorial', order: ['services', 'photos', 'reviews', 'contacts'], services: 'cards', photos: 'grid', reviews: 'masonry', contacts: 'banner', footer: 'centered' },
+  'mais-women-space': { header: 'centered', hero: 'editorial', order: ['services', 'photos', 'reviews', 'contacts'], services: 'list', photos: 'feature', reviews: 'quotes', contacts: 'split', footer: 'compact' },
   'parikmakherskaya': { header: 'minimal', hero: 'compact', order: ['services', 'contacts', 'photos', 'reviews'], services: 'compact', photos: 'strip', reviews: 'stack', contacts: 'plain', footer: 'compact' },
   'place-of-nails': { header: 'classic', hero: 'split', order: ['services', 'photos', 'reviews', 'contacts'], services: 'table', photos: 'masonry', reviews: 'grid', contacts: 'card', footer: 'columns' },
-  'sa-beauty': { header: 'split', hero: 'center', order: ['photos', 'services', 'reviews', 'contacts'], services: 'accordion', photos: 'collage', reviews: 'slider', contacts: 'split', footer: 'band' },
+  'sa-beauty': { header: 'split', hero: 'center', order: ['services', 'photos', 'reviews', 'contacts'], services: 'accordion', photos: 'collage', reviews: 'slider', contacts: 'split', footer: 'band' },
   'sava-beauty': { header: 'centered', hero: 'banner', order: ['services', 'photos', 'reviews', 'contacts'], services: 'cards', photos: 'feature', reviews: 'quotes', contacts: 'banner', footer: 'centered' },
   'shuga-hus': { header: 'minimal', hero: 'editorial', order: ['reviews', 'services', 'photos', 'contacts'], services: 'columns', photos: 'grid', reviews: 'stack', contacts: 'card', footer: 'compact' },
   'siti-star': { header: 'classic', hero: 'compact', order: ['services', 'photos', 'contacts', 'reviews'], services: 'list', photos: 'strip', reviews: 'masonry', contacts: 'plain', footer: 'columns' },
-  'sky-lounge': { header: 'split', hero: 'split', order: ['photos', 'reviews', 'services', 'contacts'], services: 'cards', photos: 'collage', reviews: 'slider', contacts: 'banner', footer: 'band' },
+  'sky-lounge': { header: 'split', hero: 'split', order: ['services', 'reviews', 'photos', 'contacts'], services: 'cards', photos: 'collage', reviews: 'slider', contacts: 'banner', footer: 'band' },
   'strizhka-darom': { header: 'minimal', hero: 'banner', order: ['services', 'photos', 'reviews', 'contacts'], services: 'compact', photos: 'grid', reviews: 'grid', contacts: 'plain', footer: 'compact' },
   'vash-hit': { header: 'classic', hero: 'center', order: ['services', 'reviews', 'photos', 'contacts'], services: 'table', photos: 'masonry', reviews: 'quotes', contacts: 'split', footer: 'columns' }
 };
@@ -104,6 +104,13 @@ function renderHeaderCta(c) {
   );
 }
 
+function renderBrandMark(c) {
+  if (c.logo) {
+    return '<span class="brand-mark brand-mark-logo" aria-hidden="true"><img src="../assets/' + e(c.logo) + '" alt=""></span>';
+  }
+  return '<span class="brand-mark" aria-hidden="true">' + e((c.name || '•').trim().charAt(0).toUpperCase()) + '</span>';
+}
+
 function renderHeader(c, layout) {
   const tabs = [
     ['#about', 'О компании'],
@@ -116,7 +123,7 @@ function renderHeader(c, layout) {
     '  <header class="site-header" id="top">\n' +
     '    <div class="container header-inner">\n' +
     '      <a class="brand" href="#top" aria-label="' + e(c.name) + ' — наверх">\n' +
-    '        <span class="brand-mark" aria-hidden="true">' + e((c.name || '•').trim().charAt(0).toUpperCase()) + '</span>\n' +
+    '        ' + renderBrandMark(c) + '\n' +
     '        <span class="brand-text">\n' +
     '          <strong>' + e(c.name) + '</strong>\n' +
     '          <small>' + e(c.niche) + ' · ' + e(c.city) + '</small>\n' +
@@ -159,7 +166,9 @@ function renderHero(c, layout) {
   if (layout.hero === 'banner') {
     return (
       '    <section class="hero hero-banner" id="about">\n' +
-      '      <div class="hero-watermark" aria-hidden="true">' + e((c.name || '•').trim().charAt(0).toUpperCase()) + '</div>\n' +
+      '      ' + (c.logo
+        ? ''
+        : '<div class="hero-watermark" aria-hidden="true">' + e((c.name || '•').trim().charAt(0).toUpperCase()) + '</div>') + '\n' +
       '      <div class="container hero-inner">\n' +
       '        ' + eyebrow + '\n        ' + title + '\n        ' + orgType + '\n        <div class="hero-banner-row">\n          ' + rating + '\n          ' + tagline + '\n        </div>\n        ' + actions + '\n      </div>\n' +
       '    </section>'
@@ -323,10 +332,11 @@ function renderReviewsSection(c, layout) {
     ? '\n        <p class="block-note">' + e(c.reviewsNote) + '</p>'
     : '';
   const wrapClass = variant === 'slider' ? 'review-slider' : variant === 'stack' ? 'review-stack' : variant === 'masonry' ? 'review-grid review-masonry' : variant === 'quotes' ? 'review-grid review-quotes' : 'review-grid';
+  const live = c.liveReviews ? ' data-live-reviews' : '';
   return (
     '      <section class="block reviews-' + variant + '" id="reviews">\n' +
     '        <h2 data-reveal>Отзывы клиентов</h2>\n' +
-    '        <div class="' + wrapClass + '">\n' + cards + '\n        </div>' + note + '\n' +
+    '        <div class="' + wrapClass + '"' + live + '>\n' + cards + '\n        </div>' + note + '\n' +
     '      </section>'
   );
 }
@@ -551,6 +561,17 @@ function renderIndex(template, items) {
   return html;
 }
 
+function copyAssets() {
+  const assetsSrc = path.join(ROOT, 'assets');
+  if (!fs.existsSync(assetsSrc)) return;
+  const assetsOut = path.join(DIST_DIR, 'assets');
+  fs.mkdirSync(assetsOut, { recursive: true });
+  for (const file of fs.readdirSync(assetsSrc)) {
+    const src = path.join(assetsSrc, file);
+    if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(assetsOut, file));
+  }
+}
+
 function copyThemes() {
   const themesOut = path.join(DIST_DIR, 'themes');
   fs.mkdirSync(themesOut, { recursive: true });
@@ -577,6 +598,7 @@ function main() {
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST_DIR, script));
   }
   copyThemes();
+  copyAssets();
 
   for (const slug of slugs) {
     const contentPath = path.join(CONTENT_DIR, slug + '.json');

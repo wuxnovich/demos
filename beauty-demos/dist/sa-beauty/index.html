@@ -46,17 +46,6 @@
     </section>
 
     <div class="container content">
-      <section class="block photos-collage" id="photos">
-        <h2 data-reveal>Фото</h2>
-        <div class="photo-collage">
-        <figure class="photo-collage-main" data-reveal style="--reveal-delay:0ms"><img src="https://i1.photo.2gis.com/photo-gallery/a90c2638-773c-45e3-97e5-c7fc6d3ac76b_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 1"></figure>
-        <figure data-reveal style="--reveal-delay:80ms"><img src="https://i5.photo.2gis.com/images/branch/0/30258560166439804_d3bb_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 2" loading="lazy"></figure>
-        <figure data-reveal style="--reveal-delay:160ms"><img src="https://i7.photo.2gis.com/photo-gallery/bd7510b1-1635-4ce8-b525-0eb8a6260bbc_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 3" loading="lazy"></figure>
-        <figure data-reveal style="--reveal-delay:240ms"><img src="https://i2.photo.2gis.com/images/branch/0/30258560115680943_a3ee_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 4" loading="lazy"></figure>
-        <figure data-reveal style="--reveal-delay:0ms"><img src="https://i1.photo.2gis.com/photo-gallery/e4aed31f-f160-43b3-b250-3328194984e5_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 5" loading="lazy"></figure>
-        </div>
-      </section>
-
       <section class="block services-accordion" id="services">
         <h2 data-reveal>Услуги и цены</h2>
         <div class="service-groups service-groups-accordion">
@@ -65,10 +54,15 @@
           <ul class="service-list">
           <li>
             <span class="service-name">Маникюр с покрытием LUXIO (комплекс 1)</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>маникюр, выравнивание, гель-лак luxio, снятие</span>
             <span class="service-price">3 100 ₽</span>
           </li>
           <li>
             <span class="service-name">Маникюр с гель-лаком (комплекс 2)</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>маникюр, выравнивание,
+гель-лак, снятие</span>
             <span class="service-price">2 800 ₽</span>
           </li>
           <li>
@@ -110,26 +104,40 @@
           </li>
           <li>
             <span class="service-name">Аппаратный педикюр</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>Полный педикюр, с использованием аппарата и включающий в себя обработку и пальчиков и стоп.</span>
             <span class="service-price">2 400 ₽</span>
           </li>
           <li>
             <span class="service-name">Экспресс-педикюр</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>Комбинированный педикюр, который включает в себя обработку пальчиков.</span>
             <span class="service-price">2 100 ₽</span>
           </li>
           <li>
             <span class="service-name">Комплекс «Всё включено» 1</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>маникюр, экспресс-педикюр
+(снятие, выравнивание, гель-лак)</span>
             <span class="service-price">5 100 ₽</span>
           </li>
           <li>
             <span class="service-name">Комплекс «Всё включено» 2</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>маникюр, педикюр
+(снятие, выравнивание, гель-лак)</span>
             <span class="service-price">5 600 ₽</span>
           </li>
           <li>
             <span class="service-name">Педикюр с покрытием LUXIO (комплекс 2)</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>педикюр аппаратный (обработка пальчиков и стоп), гель-лак luxio, снятие</span>
             <span class="service-price">3 800 ₽</span>
           </li>
           <li>
             <span class="service-name">Экспресс-педикюр с покрытием LUXIO (комплекс 1)</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>экспресс-педикюр (обработка пальчиков), гель-лак luxio, снятие</span>
             <span class="service-price">3 500 ₽</span>
           </li>
           <li>
@@ -144,13 +152,14 @@
           <li>
             <span class="service-name">Маникюр с покрытием LUXIO (Комплекс 1)</span>
             <button class="service-more" type="button" data-service-more>Подробнее</button>
-            <span class="service-full" hidden>Маникюр, выравнивание, гель-лак luxio, снятие</span>
+            <span class="service-full" hidden>маникюр, выравнивание, гель-лак luxio, снятие</span>
             <span class="service-price">2 900 ₽</span>
           </li>
           <li>
             <span class="service-name">Маникюр с гель-лаком (Комплекс 2)</span>
             <button class="service-more" type="button" data-service-more>Подробнее</button>
-            <span class="service-full" hidden>Маникюр, выравнивание, гель-лак, снятие</span>
+            <span class="service-full" hidden>маникюр, выравнивание,
+гель-лак, снятие</span>
             <span class="service-price">2 600 ₽</span>
           </li>
           <li>
@@ -195,25 +204,27 @@
           <li>
             <span class="service-name">Экспресс-педикюр с покрытием LUXIO (комплекс 1)</span>
             <button class="service-more" type="button" data-service-more>Подробнее</button>
-            <span class="service-full" hidden>Экспресс-педикюр (обработка пальчиков), гель-лак luxio, снятие</span>
+            <span class="service-full" hidden>экспресс-педикюр (обработка пальчиков), гель-лак luxio, снятие</span>
             <span class="service-price">3 300 ₽</span>
           </li>
           <li>
             <span class="service-name">Педикюр с покрытием LUXIO (комплекс 2)</span>
             <button class="service-more" type="button" data-service-more>Подробнее</button>
-            <span class="service-full" hidden>Педикюр аппаратный (обработка пальчиков и стоп), гель-лак luxio, снятие</span>
+            <span class="service-full" hidden>педикюр аппаратный (обработка пальчиков и стоп), гель-лак luxio, снятие</span>
             <span class="service-price">3 600 ₽</span>
           </li>
           <li>
             <span class="service-name">Комплекс «Всё включено» 1</span>
             <button class="service-more" type="button" data-service-more>Подробнее</button>
-            <span class="service-full" hidden>Маникюр, экспресс-педикюр (снятие, выравнивание, гель-лак)</span>
+            <span class="service-full" hidden>маникюр, экспресс-педикюр
+(снятие, выравнивание, гель-лак)</span>
             <span class="service-price">4 900 ₽</span>
           </li>
           <li>
             <span class="service-name">Комплекс «Всё включено» 2</span>
             <button class="service-more" type="button" data-service-more>Подробнее</button>
-            <span class="service-full" hidden>Маникюр, педикюр (снятие, выравнивание, гель-лак)</span>
+            <span class="service-full" hidden>маникюр, педикюр
+(снятие, выравнивание, гель-лак)</span>
             <span class="service-price">5 400 ₽</span>
           </li>
           <li>
@@ -225,7 +236,7 @@
           <li>
             <span class="service-name">Аппаратный педикюр</span>
             <button class="service-more" type="button" data-service-more>Подробнее</button>
-            <span class="service-full" hidden>Полный педикюр, с использованием аппарата и включающий в себя обработку и пальчиков, и стоп.</span>
+            <span class="service-full" hidden>Полный педикюр, с использованием аппарата и включающий в себя обработку и пальчиков и стоп.</span>
             <span class="service-price">2 200 ₽</span>
           </li>
           <li>
@@ -258,7 +269,10 @@
           <li>
             <span class="service-name">Ремонт ногтя</span>
             <button class="service-more" type="button" data-service-more>Подробнее</button>
-            <span class="service-full" hidden>*Сопутствующая услуга</span>
+            <span class="service-full" hidden>Полный цикл ремонта ногтя.
+Снятие предыдущего покрытия, выравнивание базой, (использование полигеля, если есть трещины) и покрытие гель-лак.
+220₽- гель-лак
+250₽- гель-лак люксио не</span>
             <span class="service-price">100–200 ₽</span>
           </li>
           <li>
@@ -280,9 +294,20 @@
         <p class="block-note" data-reveal>Информация о ценах не является публичной офертой.</p>
       </section>
 
+      <section class="block photos-collage" id="photos">
+        <h2 data-reveal>Фото</h2>
+        <div class="photo-collage">
+        <figure class="photo-collage-main" data-reveal style="--reveal-delay:0ms"><img src="https://i1.photo.2gis.com/photo-gallery/a90c2638-773c-45e3-97e5-c7fc6d3ac76b_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 1"></figure>
+        <figure data-reveal style="--reveal-delay:80ms"><img src="https://i5.photo.2gis.com/images/branch/0/30258560166439804_d3bb_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 2" loading="lazy"></figure>
+        <figure data-reveal style="--reveal-delay:160ms"><img src="https://i7.photo.2gis.com/photo-gallery/bd7510b1-1635-4ce8-b525-0eb8a6260bbc_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 3" loading="lazy"></figure>
+        <figure data-reveal style="--reveal-delay:240ms"><img src="https://i2.photo.2gis.com/images/branch/0/30258560115680943_a3ee_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 4" loading="lazy"></figure>
+        <figure data-reveal style="--reveal-delay:0ms"><img src="https://i1.photo.2gis.com/photo-gallery/e4aed31f-f160-43b3-b250-3328194984e5_656x340.jpg" alt="S.A Beauty — Салон красоты, Москва, фото 5" loading="lazy"></figure>
+        </div>
+      </section>
+
       <section class="block reviews-slider" id="reviews">
         <h2 data-reveal>Отзывы клиентов</h2>
-        <div class="review-slider">
+        <div class="review-slider" data-live-reviews>
         <blockquote class="review-card" data-reveal>
           <p class="review-text">Хороший салон, тихая, спокойная атмосфера в студии, приятно в ней находиться. Нравится качественно выполненный маникюр и долгая его носка, стабильно держится недели три, при этом заусенцев и отслоек нет.</p>
           <footer class="review-author"><strong>Марина</strong><span>30 мая 2025</span></footer>

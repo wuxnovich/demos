@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Матэк — автосервис, Петрозаводск | Демо-концепт</title>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../themes/petrozavodsk-avtoservis.css">
 </head>
-<body class="theme-petrozavodsk-avtoservis">
+<body class="theme-petrozavodsk-avtoservis layout-petrozavodsk-avtoservis header-classic hero-banner footer-columns">
   <div class="demo-badge" role="note"><strong>Демо-концепт</strong><span>Это демонстрационная страница.</span></div>
 
   <header class="site-header" id="top">
@@ -32,125 +33,137 @@
   </header>
 
   <main>
-    <section class="hero" id="about">
+    <section class="hero hero-banner" id="about">
+      <div class="hero-watermark" aria-hidden="true">М</div>
       <div class="container hero-inner">
-        <p class="eyebrow">автосервис · Петрозаводск</p>
-        <h1>Матэк</h1>
+        <p class="eyebrow" data-reveal>автосервис · Петрозаводск</p>
+        <h1 data-reveal style="--reveal-delay:80ms">Матэк</h1>
         
-        
-        <p class="rating" data-firm-id="11259528349953203"><span class="star">★</span> <strong class="rating-value">4.7</strong><span class="rating-count"> · 17 оценок</span></p>
-        <p class="tagline">Авторемонт, кузовной ремонт и шиномонтаж в Петрозаводске</p>
-        <div class="actions"><a class="btn btn-primary" href="tel:+78142635244">Позвонить</a></div>
-        
+        <div class="hero-banner-row">
+          <p class="rating" data-firm-id="11259528349953203" data-reveal style="--reveal-delay:140ms"><span class="star">★</span> <strong class="rating-value">4.7</strong><span class="rating-count"> · 17 оценок</span></p>
+          <p class="tagline" data-reveal style="--reveal-delay:200ms">Авторемонт, кузовной ремонт и шиномонтаж в Петрозаводске</p>
+        </div>
+        <div class="actions" data-reveal style="--reveal-delay:300ms"><a class="btn btn-primary" href="tel:+78142635244">Позвонить</a></div>
       </div>
     </section>
 
     <div class="container content">
-            <section class="block" id="services">
-        <h2>Услуги и цены</h2>
-        <div class="service-group">
+      <section class="block services-list" id="services">
+        <h2 data-reveal>Услуги и цены</h2>
+        <div class="service-groups service-groups-list">
+        <div class="service-group" data-reveal style="--reveal-delay:0ms">
           <h3>Авторемонт</h3>
           <ul class="service-list">
           <li>
             <span class="service-name">Ремонт автомобилей</span>
-            <span class="service-desc">Работа со всеми марками: от Lada (ВАЗ), Kia, Toyota до Bentley, Rolls-Royce и т.д.</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>Работа со всеми марками: от Lada (ВАЗ), Kia, Toyota до Bentley, Rolls-Royce и т.д.</span>
             <span class="service-price">уточняйте по телефону</span>
           </li>
           </ul>
         </div>
-        <div class="service-group">
+        <div class="service-group" data-reveal style="--reveal-delay:70ms">
           <h3>Кузовной ремонт</h3>
           <ul class="service-list">
           <li>
             <span class="service-name">Кузовные работы</span>
-            <span class="service-desc">Восстановление геометрии, покраска, полировка, ремонт вмятин, сварка</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>Восстановление геометрии, покраска, полировка, ремонт вмятин, сварка</span>
             <span class="service-price">уточняйте по телефону</span>
           </li>
           </ul>
         </div>
-        <div class="service-group">
+        <div class="service-group" data-reveal style="--reveal-delay:140ms">
           <h3>Автозапчасти и аксессуары</h3>
           <ul class="service-list">
           <li>
             <span class="service-name">Запчасти и аксессуары</span>
-            <span class="service-desc">Двигатели, кузов, автооптика, подвеска и ходовая, расходные материалы, рулевое управление, тормозная система, трансмиссия, электрика и др.</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>Двигатели, кузов, автооптика, подвеска и ходовая, расходные материалы, рулевое управление, тормозная система, трансмиссия, электрика и др.</span>
             <span class="service-price">уточняйте по телефону</span>
           </li>
           </ul>
         </div>
-        <div class="service-group">
+        <div class="service-group" data-reveal style="--reveal-delay:210ms">
           <h3>Тюнинг</h3>
           <ul class="service-list">
           <li>
             <span class="service-name">Тюнинг автомобилей</span>
-            <span class="service-desc">Тюнинг внедорожников, тюнинг выхлопной системы, обвесы и спойлеры, установка ксенона, установка парковочных радаров / камер заднего вида</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>Тюнинг внедорожников, тюнинг выхлопной системы, обвесы и спойлеры, установка ксенона, установка парковочных радаров / камер заднего вида</span>
             <span class="service-price">уточняйте по телефону</span>
           </li>
           </ul>
         </div>
-        <div class="service-group">
+        <div class="service-group" data-reveal style="--reveal-delay:0ms">
           <h3>Шиномонтаж</h3>
           <ul class="service-list">
           <li>
             <span class="service-name">Замена шин</span>
-            <span class="service-desc">Замена колодок, возможна запись</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>Замена колодок, возможна запись</span>
             <span class="service-price">от 1400 ₽</span>
           </li>
           </ul>
         </div>
-        <div class="service-group">
+        <div class="service-group" data-reveal style="--reveal-delay:70ms">
           <h3>Ходовая часть</h3>
           <ul class="service-list">
           <li>
             <span class="service-name">Ремонт ходовой части</span>
-            <span class="service-desc">Ремонт ходовой части автомобиля, ремонт пневмоподвески</span>
+            <button class="service-more" type="button" data-service-more>Подробнее</button>
+            <span class="service-full" hidden>Ремонт ходовой части автомобиля, ремонт пневмоподвески</span>
             <span class="service-price">уточняйте по телефону</span>
           </li>
           </ul>
         </div>
-        <p class="block-note">Способы оплаты: оплата картой, наличный расчёт, оплата через банк.</p>
-        <p class="block-note">Информация о ценах не является публичной офертой.</p>
+        </div>
+        <p class="block-note" data-reveal>Способы оплаты: оплата картой, наличный расчёт, оплата через банк.</p>
+        <p class="block-note" data-reveal>Информация о ценах не является публичной офертой.</p>
       </section>
-            <section class="block" id="photos">
-        <h2>Фото</h2>
+
+      <section class="block photos-grid" id="photos">
+        <h2 data-reveal>Фото</h2>
         <div class="photo-grid">
-        <figure><img src="https://i7.photo.2gis.com/photo-gallery/9b657775-4171-48d4-9230-a6e461256816_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 1"></figure>
-        <figure><img src="https://i0.photo.2gis.com/photo-gallery/0908a328-0779-4040-87e2-7d009d0e7a17_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 2" loading="lazy"></figure>
-        <figure><img src="https://i7.photo.2gis.com/photo-gallery/e8e2baab-d974-4272-a1dd-31c7175abe71_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 3" loading="lazy"></figure>
-        <figure><img src="https://i8.photo.2gis.com/photo-gallery/0e439259-2744-47d4-ab8e-71e7d5334700_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 4" loading="lazy"></figure>
-        <figure><img src="https://i4.photo.2gis.com/photo-gallery/28a39db1-7264-4e8e-a8a5-bb35202309b5_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 5" loading="lazy"></figure>
-        <figure><img src="https://i7.photo.2gis.com/photo-gallery/c4bdbf1f-6548-494b-9888-1f2b025707cb_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 6" loading="lazy"></figure>
+        <figure data-reveal style="--reveal-delay:0ms"><img src="https://i7.photo.2gis.com/photo-gallery/9b657775-4171-48d4-9230-a6e461256816_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 1"></figure>
+        <figure data-reveal style="--reveal-delay:80ms"><img src="https://i0.photo.2gis.com/photo-gallery/0908a328-0779-4040-87e2-7d009d0e7a17_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 2" loading="lazy"></figure>
+        <figure data-reveal style="--reveal-delay:160ms"><img src="https://i7.photo.2gis.com/photo-gallery/e8e2baab-d974-4272-a1dd-31c7175abe71_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 3" loading="lazy"></figure>
+        <figure data-reveal style="--reveal-delay:240ms"><img src="https://i8.photo.2gis.com/photo-gallery/0e439259-2744-47d4-ab8e-71e7d5334700_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 4" loading="lazy"></figure>
+        <figure data-reveal style="--reveal-delay:0ms"><img src="https://i4.photo.2gis.com/photo-gallery/28a39db1-7264-4e8e-a8a5-bb35202309b5_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 5" loading="lazy"></figure>
+        <figure data-reveal style="--reveal-delay:80ms"><img src="https://i7.photo.2gis.com/photo-gallery/c4bdbf1f-6548-494b-9888-1f2b025707cb_656x340.jpg" alt="Матэк — автосервис, Петрозаводск, фото 6" loading="lazy"></figure>
         </div>
       </section>
-            <section class="block" id="reviews">
-        <h2>Отзывы клиентов</h2>
-        <div class="review-grid">
-        <blockquote class="review-card">
+
+      <section class="block reviews-grid" id="reviews">
+        <h2 data-reveal>Отзывы клиентов</h2>
+        <div class="review-grid" data-live-reviews>
+        <blockquote class="review-card" data-reveal>
           <p class="review-text">Сделали развал-схождение быстро, качественно, узнала про вас по рекламе.</p>
           <footer class="review-author"><strong>Арина</strong><span>21 ноября 2026</span></footer>
         </blockquote>
-        <blockquote class="review-card">
+        <blockquote class="review-card" data-reveal>
           <p class="review-text">Отлично , классные ребята</p>
           <footer class="review-author"><strong>Алексей</strong><span>14 мая 2026</span></footer>
         </blockquote>
-        <blockquote class="review-card">
+        <blockquote class="review-card" data-reveal>
           <p class="review-text">Отличный автосервис за 23 года не подвели ни разу</p>
           <footer class="review-author"><strong>Наталья</strong><span>4 марта 2025</span></footer>
         </blockquote>
-        <blockquote class="review-card">
+        <blockquote class="review-card" data-reveal>
           <p class="review-text">Автосервис не рекомендую, по телефону была указана одна цена за ремонт, после цена удвоилась в два раза, по карте не принимают только переводом, бумаг ни каких на руки не выдают, и плюсом много дополнительных работ, о которых не предупреждают, если хотите испортить себе настроение и остаться без денег, то прямая дорога в этот сервис!</p>
           <footer class="review-author"><strong>Хитрый Лис</strong><span>24 августа 2025</span></footer>
         </blockquote>
         </div>
       </section>
-            <section class="block" id="contacts">
-        <h2>Контакты</h2>
+
+      <section class="block contacts-card-section" id="contacts">
+        <h2 data-reveal>Контакты</h2>
         <div class="contacts-card">
-          <div class="contact-row">
+          <div class="contact-row" data-reveal>
             <span class="contact-label">Адрес</span>
             <span class="contact-value">Коммунальная улица, 17, 1 этаж, Центр район, Петрозаводск, 185035</span>
           </div>
-          <div class="contact-row">
+          <div class="contact-row" data-reveal>
             <span class="contact-label">Телефон</span>
             <ul class="contact-list">
               <li><a href="tel:+78142635244">+7 (8142) 63-52-44</a></li>
@@ -159,11 +172,11 @@
               <li><a href="tel:+78142631066">+7 (8142) 63-10-66</a></li>
             </ul>
           </div>
-          <div class="contact-row">
+          <div class="contact-row" data-reveal>
             <span class="contact-label">Часы работы</span>
             <span class="contact-value">Ежедневно с 09:00 до 21:00</span>
           </div>
-          <div class="contact-row">
+          <div class="contact-row" data-reveal>
             <span class="contact-label">Соцсети и мессенджеры</span>
             <ul class="contact-list">
               <li><a href="https://vk.ru/matekptz" target="_blank" rel="noopener">ВКонтакте</a></li>
@@ -175,7 +188,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer footer-columns">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col footer-brand">
@@ -206,6 +219,16 @@
       </div>
     </div>
   </footer>
+  <dialog class="service-modal" id="service-modal" aria-labelledby="service-modal-title">
+    <div class="service-modal-body">
+      <button class="service-modal-close" type="button" aria-label="Закрыть">×</button>
+      <h3 class="service-modal-title" id="service-modal-title"></h3>
+      <p class="service-modal-meta" hidden></p>
+      <p class="service-modal-text"></p>
+    </div>
+  </dialog>
   <script src="../rating.js" defer></script>
+  <script src="../reveal.js" defer></script>
+  <script src="../modal.js" defer></script>
 </body>
 </html>

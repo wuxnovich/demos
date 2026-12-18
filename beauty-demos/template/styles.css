@@ -556,6 +556,7 @@ h3 {
 
 .service-modal-text {
   margin: 0;
+  text-align: left;
   white-space: pre-line;
   color: var(--text);
   font-size: 15px;
@@ -577,6 +578,7 @@ h3 {
   font-size: 13px;
   line-height: 1.5;
 }
+
 
 .service-list li.no-price .service-name { grid-column: 1 / -1; }
 
@@ -977,7 +979,7 @@ h3 {
 }
 .hero-facts strong { font-size: 14px; line-height: 1.4; }
 
-.hero-banner {
+.hero.hero-banner {
   position: relative;
   overflow: hidden;
   padding: 56px 0 46px;
@@ -1007,7 +1009,7 @@ h3 {
 .hero-banner-row .tagline { margin: 0; }
 .hero-banner-row .rating { margin: 0; }
 
-.hero-compact { padding: 28px 0 24px; }
+.hero.hero-compact { padding: 28px 0 24px; }
 .hero-compact .hero-inner {
   max-width: var(--max);
   display: grid;
@@ -1133,7 +1135,23 @@ h3 {
   grid-auto-rows: 150px;
   gap: 12px;
 }
-.photo-collage figure { margin: 0; aspect-ratio: auto; height: 100%; }
+.photo-collage figure {
+  margin: 0;
+  aspect-ratio: auto;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--photo-radius);
+  border: var(--photo-border);
+  background: var(--photo-bg);
+}
+.photo-collage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.photo-collage figure:hover img { transform: scale(1.04); }
 .photo-collage-main { grid-column: span 2; grid-row: span 2; }
 .photo-collage figure:nth-child(2) { grid-column: span 2; }
 

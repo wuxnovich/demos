@@ -15,7 +15,9 @@
     var price = li.querySelector('.service-price');
     var duration = li.querySelector('.service-duration');
     titleEl.textContent = name ? name.textContent.trim() : '';
-    textEl.textContent = full ? full.textContent.trim() : '';
+    textEl.textContent = full
+      ? full.textContent.trim().split('\n').map(function (line) { return line.trim(); }).join('\n')
+      : '';
     var meta = [];
     if (price && price.textContent.trim()) meta.push(price.textContent.trim());
     if (duration && duration.textContent.trim()) meta.push(duration.textContent.trim());

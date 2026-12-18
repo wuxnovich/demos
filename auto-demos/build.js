@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
+let ASSET_V = '';
 const TEMPLATE_DIR = path.join(ROOT, 'template');
 const CONTENT_DIR = path.join(ROOT, 'content');
 const DIST_DIR = path.join(ROOT, 'dist');
@@ -520,8 +521,11 @@ function renderPage(template, c) {
   const ordered = layout.order.map(key => sections[key]).filter(Boolean).join('\n\n');
   const values = {
     '{{TITLE}}': e(title),
-    '{{CSS_PATH}}': '../styles.css',
-    '{{THEME_CSS_PATH}}': '../themes/' + c.slug + '.css',
+    '{{CSS_PATH}}': '../styles.css?v=' + ASSET_V,
+    '{{THEME_CSS_PATH}}': '../themes/' + c.slug + '.css?v=' + ASSET_V,
+    '{{RATING_JS}}': '../rating.js?v=' + ASSET_V,
+    '{{REVEAL_JS}}': '../reveal.js?v=' + ASSET_V,
+    '{{MODAL_JS}}': '../modal.js?v=' + ASSET_V,
     '{{SLUG}}': e(c.slug),
     '{{HEADER}}': renderHeader(c, layout),
     '{{HERO}}': renderHero(c, layout),
@@ -558,7 +562,8 @@ function renderIndex(template, items) {
   ).join('\n');
   let html = injectBuildBits(template);
   html = html
-    .split('{{CSS_PATH}}').join('styles.css')
+    .split('{{CSS_PATH}}').join('styles.css?v=' + ASSET_V)
+    .split('{{REVEAL_JS}}').join('reveal.js?v=' + ASSET_V)
     .split('{{LIST_ITEMS}}').join(cards);
   return html;
 }
@@ -585,6 +590,7 @@ function copyThemes() {
 }
 
 function main() {
+  ASSET_V = Date.now().toString(36);
   const pageTemplate = readTemplate('page.html');
   const indexTemplate = readTemplate('index.html');
   const styles = readTemplate('styles.css');

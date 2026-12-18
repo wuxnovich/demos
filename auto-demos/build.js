@@ -524,7 +524,6 @@ function renderPage(template, c) {
     '{{CSS_PATH}}': '../styles.css?v=' + ASSET_V,
     '{{THEME_CSS_PATH}}': '../themes/' + c.slug + '.css?v=' + ASSET_V,
     '{{RATING_JS}}': '../rating.js?v=' + ASSET_V,
-    '{{REVEAL_JS}}': '../reveal.js?v=' + ASSET_V,
     '{{MODAL_JS}}': '../modal.js?v=' + ASSET_V,
     '{{SLUG}}': e(c.slug),
     '{{HEADER}}': renderHeader(c, layout),
@@ -563,7 +562,6 @@ function renderIndex(template, items) {
   let html = injectBuildBits(template);
   html = html
     .split('{{CSS_PATH}}').join('styles.css?v=' + ASSET_V)
-    .split('{{REVEAL_JS}}').join('reveal.js?v=' + ASSET_V)
     .split('{{LIST_ITEMS}}').join(cards);
   return html;
 }
@@ -601,7 +599,7 @@ function main() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(DIST_DIR, { recursive: true });
   fs.writeFileSync(path.join(DIST_DIR, 'styles.css'), styles);
-  for (const script of ['rating.js', 'reveal.js', 'modal.js']) {
+  for (const script of ['rating.js', 'modal.js']) {
     const src = path.join(TEMPLATE_DIR, script);
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST_DIR, script));
   }

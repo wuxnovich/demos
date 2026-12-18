@@ -90,6 +90,7 @@
 
 - Онлайн-запись (YCLIENTS): https://n2832395.yclients.ru/company/2419310/personal/select-services
 - WhatsApp: https://wa.me/79953305888
+- Telegram: https://t.me/XAH_SPA
 - Max: https://max.ru/u/f9LHodD0cOLc6WM_DqB3wuIPwugBNutMr-k3DCwTqLApMNLSe_9PL4ovzoo
 
 Сверка с базой: в local businesses.md указана https://n2832395.yclients.ru — совпадает (в карточке та же ссылка, с полным путём /company/2419310/personal/select-services).

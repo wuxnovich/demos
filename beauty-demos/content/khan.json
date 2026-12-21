@@ -6,6 +6,12 @@
   "city": "Казань",
   "logo": "khan-logo.png",
   "address": "Петербургская улица, 64, 1 этаж, Вахитовский район, Казань, 420107",
+  "map": {
+    "title": "Как добраться",
+    "embedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=49.1319%2C55.7770%2C49.1404%2C55.7799&layer=mapnik&marker=55.778516%2C49.136145",
+    "routeUrl": "https://2gis.ru/kazan/directions/points/%7C49.136145%2C55.778516%3B70000001047688483",
+    "routeLabel": "Построить маршрут"
+  },
   "phones": [
     {
       "display": "+7‒995‒330‒58‒88",

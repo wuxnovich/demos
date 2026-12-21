@@ -399,6 +399,18 @@ function renderContactsSection(c, layout) {
     );
   }
   if (c.contactsNote) rows.push('          <p class="block-note" data-reveal>' + e(c.contactsNote) + '</p>');
+  if (c.map && c.map.embedUrl) {
+    const m = c.map;
+    rows.push(
+      '          <div class="contact-map" data-reveal>\n' +
+      (m.title ? '            <p class="contact-map-title">' + e(m.title) + '</p>\n' : '') +
+      '            <div class="contact-map-frame">\n' +
+      '              <iframe src="' + e(m.embedUrl) + '" title="' + e(m.title || 'Карта проезда') + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>\n' +
+      '            </div>\n' +
+      (m.routeUrl ? '            <a class="btn btn-primary contact-map-route" href="' + e(m.routeUrl) + '" target="_blank" rel="noopener">' + e(m.routeLabel || 'Построить маршрут') + '</a>\n' : '') +
+      '          </div>'
+    );
+  }
   const variant = layout.contacts;
   const body = rows.join('\n');
   if (variant === 'split') {

@@ -1,102 +1,166 @@
 // scripts/export-xlsx.mjs
-// Сборка итогового Excel из businesses.csv, research/*.md и photos.md.
-// Фото в таблицу не попадают — только их количество.
+// Сборка читаемой базы data/businesses.xlsx из data/businesses.csv
+// и content/*.json (структурированные данные страниц).
+//
+// Листы:
+//   База    — одна строка на бизнес: название, город, адрес, телефон,
+//             часы, рейтинг, онлайн-запись, соцсети, фото (шт), ссылка 2ГИС
+//   Услуги  — одна строка на услугу: группа, услуга, цена, описание
+//   Отзывы  — одна строка на отзыв: автор, дата, текст
+//   Фото    — одна строка на фото: ссылка
+//
 // Запуск: node scripts/export-xlsx.mjs
-// Важно: файл data/businesses.xlsx должен быть закрыт в Excel, иначе EBUSY.
+// Файл data/businesses.xlsx должен быть закрыт в Excel, иначе EBUSY.
 
 import fs from 'fs';
 import * as XLSX from 'xlsx';
 
-// 1. База: CSV. Первая строка — заголовок столбцов.
 const csvPath = 'data/businesses.csv';
 if (!fs.existsSync(csvPath)) {
   console.log('Нет файла ' + csvPath + ' — сначала прогони researcher и перевод в CSV.');
   process.exit(1);
 }
-const lines = fs.readFileSync(csvPath, 'utf8').split(/\r?\n/).filter(Boolean);
-const header = lines[0].split(',').map(s => s.trim());
-const rows = [];
-for (const line of lines.slice(1)) {
-  const cells = line.split(',');
-  const row = {};
-  header.forEach((h, i) => { row[h] = (cells[i] || '').trim(); });
-  rows.push(row);
+
+function splitCsvLine(line) {
+  const out = [];
+  let cur = '';
+  let q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (q && line[i + 1] === '"') { cur += '"'; i++; }
+      else q = !q;
+    } else if (ch === ',' && !q) {
+      out.push(cur); cur = '';
+    } else cur += ch;
+  }
+  out.push(cur);
+  return out;
 }
 
-// 2. Данные по слагам: секции research/<slug>.md -> отдельные колонки,
-//    телефон и количество фото из photos.md
-const data = rows.map(r => {
+const lines = fs.readFileSync(csvPath, 'utf8').split(/\r?\n/).filter(Boolean);
+const header = splitCsvLine(lines[0]).map(s => s.trim());
+const csvRows = lines.slice(1).map(line => {
+  const cells = splitCsvLine(line);
+  const row = {};
+  header.forEach((h, i) => { row[h] = (cells[i] || '').trim(); });
+  return row;
+});
+
+const base = [];
+const services = [];
+const reviews = [];
+const photos = [];
+
+for (const r of csvRows) {
   const slug = r.slug;
-  const rec = { slug, ...r };
-
-  const rp = 'research/' + slug + '.md';
-  if (fs.existsSync(rp)) {
-    const md = fs.readFileSync(rp, 'utf8');
-    const parts = md.split(/^##\s+/m).slice(1);
-    for (const p of parts) {
-      const nl = p.indexOf('\n');
-      if (nl < 0) continue;
-      const title = p.slice(0, nl).trim();
-      const body = p.slice(nl + 1).trim();
-      rec[title] = body.replace(/\n+/g, ' | ').slice(0, 900);
-    }
-  } else {
-    rec['research'] = 'файл не найден';
+  const cp = 'content/' + slug + '.json';
+  let c = {};
+  if (fs.existsSync(cp)) {
+    try { c = JSON.parse(fs.readFileSync(cp, 'utf8')); } catch { c = {}; }
   }
 
-  // Телефон: если колонки ещё нет — ищем номер в research-файле.
-  // Сначала в строках со словом «телефон», потом первый номер в файле.
-  const hasPhone = Object.keys(rec).some(k => /телефон/i.test(k) && rec[k]);
-  if (!hasPhone && fs.existsSync(rp)) {
-    const txt = fs.readFileSync(rp, 'utf8');
-    let num = null;
-    for (const line of txt.split(/\r?\n/)) {
-      if (/телефон/i.test(line)) {
-        const m = line.match(/(?:\+7|8)[\s\-()]{0,3}\d(?:[\s\-()]{0,2}\d){9}/);
-        if (m) { num = m[0].trim(); break; }
-      }
+  const phones = (c.phones || []).map(p => p.display).filter(Boolean).join('; ');
+  const socials = (c.socials || []).map(s => s.label + ': ' + s.url).filter(Boolean).join('\n');
+  const rating = c.rating
+    ? [c.rating.value, c.rating.count].filter(Boolean).join(' · ')
+    : '';
+  const booking = c.booking && c.booking.url ? c.booking.url : '';
+  const photoList = (c.photos || []).filter(Boolean);
+
+  base.push({
+    'Слаг': slug,
+    'Название': c.name || r.name || '',
+    'Город': c.city || '',
+    'Ниша': c.niche || r.category || '',
+    'Адрес': c.address || '',
+    'Телефон': phones || r.phone || '',
+    'Часы работы': c.hours || r.hours || '',
+    'Рейтинг': rating,
+    'Онлайн-запись': booking,
+    'Соцсети': socials,
+    'Фото (шт)': photoList.length,
+    'Ссылка 2ГИС': c.sourceUrl || r.url_2gis || '',
+    'Демо-страница': slug + '/index.html'
+  });
+
+  for (const g of c.serviceGroups || []) {
+    for (const it of g.items || []) {
+      const variants = Array.isArray(it.priceOptions)
+        ? it.priceOptions.filter(o => o && o.duration && o.price)
+          .map(o => o.duration + ' — ' + o.price).join('; ')
+        : '';
+      const price = it.price || '';
+      const dur = variants || it.duration || '';
+      services.push({
+        'Слаг': slug,
+        'Название': c.name || r.name || '',
+        'Группа': g.title || '',
+        'Услуга': it.name || '',
+        'Цена': price,
+        'Длительность / варианты': dur,
+        'Описание': (it.desc || '').replace(/\n{2,}/g, '\n')
+      });
     }
-    if (!num) {
-      const m = txt.match(/(?:\+7|8)[\s\-()]{0,3}\d(?:[\s\-()]{0,2}\d){9}/);
-      if (m) num = m[0].trim();
-    }
-    if (num) rec['телефон'] = num;
   }
 
-  rec['фото (шт)'] = 0;
-  const pmPath = 'data/photos.md';
-  if (fs.existsSync(pmPath)) {
-    const m = fs.readFileSync(pmPath, 'utf8')
-      .match(new RegExp('## ' + slug + '\\n([\\s\\S]*?)(?=\\n## |$)'));
-    if (m) {
-      rec['фото (шт)'] = m[1].trim() === 'нет фото'
-        ? 0
-        : m[1].trim().split('\n').filter(Boolean).length;
+  for (const rv of c.reviews || []) {
+    reviews.push({
+      'Слаг': slug,
+      'Название': c.name || r.name || '',
+      'Автор': rv.name || '',
+      'Дата': rv.date || '',
+      'Текст': rv.text || ''
+    });
+  }
+
+  photoList.forEach((u, i) => {
+    photos.push({
+      'Слаг': slug,
+      'Название': c.name || r.name || '',
+      '№': i + 1,
+      'Ссылка': u
+    });
+  });
+}
+
+function widths(rows, opts = {}) {
+  const min = opts.min || 8;
+  const max = opts.max || 60;
+  const names = Object.keys(rows[0] || {});
+  return names.map(name => {
+    let w = name.length + 4;
+    for (const row of rows) {
+      const v = String(row[name] ?? '');
+      const longest = v.split('\n').reduce((m, s) => Math.max(m, s.length), 0);
+      if (longest > w) w = longest;
     }
-  }
-  return rec;
-});
-
-// 3. Пишем Excel и задаём ширину колонок по содержимому
-const ws = XLSX.utils.json_to_sheet(data);
-
-const HEAD_PAD = 4;     // запас на заголовок
-const MAX_WIDTH = 60;   // потолок ширины колонки
-const MIN_WIDTH = 8;
-
-const colNames = Object.keys(data[0] || {});
-ws['!cols'] = colNames.map(name => {
-  let max = name.length + HEAD_PAD;
-  for (const r of data) {
-    const v = String(r[name] ?? '');
-    if (v.length > max) max = v.length;
-  }
-  const w = Math.max(MIN_WIDTH, Math.min(max, MAX_WIDTH));
-  return { wch: w };
-});
+    return { wch: Math.max(min, Math.min(w, max)) };
+  });
+}
 
 const wb = XLSX.utils.book_new();
-XLSX.utils.book_append_sheet(wb, ws, 'База');
+
+const wsBase = XLSX.utils.json_to_sheet(base);
+wsBase['!cols'] = widths(base, { max: 45 });
+wsBase['!autofilter'] = { ref: wsBase['!ref'] };
+XLSX.utils.book_append_sheet(wb, wsBase, 'База');
+
+const wsServices = XLSX.utils.json_to_sheet(services);
+wsServices['!cols'] = widths(services, { max: 60 });
+wsServices['!autofilter'] = { ref: wsServices['!ref'] };
+XLSX.utils.book_append_sheet(wb, wsServices, 'Услуги');
+
+const wsReviews = XLSX.utils.json_to_sheet(reviews);
+wsReviews['!cols'] = widths(reviews, { max: 60 });
+wsReviews['!autofilter'] = { ref: wsReviews['!ref'] };
+XLSX.utils.book_append_sheet(wb, wsReviews, 'Отзывы');
+
+const wsPhotos = XLSX.utils.json_to_sheet(photos);
+wsPhotos['!cols'] = widths(photos, { max: 90 });
+XLSX.utils.book_append_sheet(wb, wsPhotos, 'Фото');
+
 fs.mkdirSync('data', { recursive: true });
 XLSX.writeFile(wb, 'data/businesses.xlsx');
-console.log('Готово: data/businesses.xlsx, строк: ' + data.length);
+console.log('Готово: data/businesses.xlsx — ' + base.length + ' бизнесов, ' +
+  services.length + ' услуг, ' + reviews.length + ' отзывов, ' + photos.length + ' фото');

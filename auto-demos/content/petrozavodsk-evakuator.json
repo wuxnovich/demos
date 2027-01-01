@@ -23,15 +23,15 @@
   "heroTagline": "Эвакуатор и автосервис в Петрозаводске",
   "priceNote": "Информация о ценах не является публичной офертой.",
   "photos": [
-    "https://i0.photo.2gis.com/images/branch/0/30258560053272478_70dd_656x340.jpg",
-    "https://i9.photo.2gis.com/images/branch/0/30258560053948163_03b6_656x340.jpg",
-    "https://i9.photo.2gis.com/images/branch/0/30258560053948106_4d13_656x340.jpg",
-    "https://i2.photo.2gis.com/images/branch/0/30258560082084796_cab1_656x340.jpg",
-    "https://i2.photo.2gis.com/images/branch/0/30258560084662789_4e37_656x340.jpg",
-    "https://i0.photo.2gis.com/images/branch/0/30258560083409735_5af4_656x340.jpg",
-    "https://i7.photo.2gis.com/images/branch/0/30258560082269695_54a1_656x340.jpg",
-    "https://i6.photo.2gis.com/images/branch/0/30258560085944427_a4d9_656x340.jpg",
-    "https://i9.photo.2gis.com/images/branch/0/30258560080737691_2e79_656x340.jpg"
+    "https://i0.photo.2gis.com/images/branch/0/30258560053272478_70dd_1200x800.jpg",
+    "https://i9.photo.2gis.com/images/branch/0/30258560053948163_03b6_1200x800.jpg",
+    "https://i9.photo.2gis.com/images/branch/0/30258560053948106_4d13_1200x800.jpg",
+    "https://i2.photo.2gis.com/images/branch/0/30258560082084796_cab1_1200x800.jpg",
+    "https://i2.photo.2gis.com/images/branch/0/30258560084662789_4e37_1200x800.jpg",
+    "https://i0.photo.2gis.com/images/branch/0/30258560083409735_5af4_1200x800.jpg",
+    "https://i7.photo.2gis.com/images/branch/0/30258560082269695_54a1_1200x800.jpg",
+    "https://i6.photo.2gis.com/images/branch/0/30258560085944427_a4d9_1200x800.jpg",
+    "https://i9.photo.2gis.com/images/branch/0/30258560080737691_2e79_1200x800.jpg"
   ],
   "serviceGroups": [
     {
@@ -49,7 +49,6 @@
       "items": [
         {
           "name": "Эвакуатор",
-          "desc": "Попали в ДТП, сел аккумулятор или прокололи колесо? Не рискуйте безопасностью и двигателем. Доверьте транспортировку профессионалам.",
           "price": "от 2 000 ₽"
         },
         {

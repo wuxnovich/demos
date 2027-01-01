@@ -13,8 +13,12 @@
 - [x] data/businesses.csv из базы (2 из 2)
 - [x] research/*.md по всем слагам: petrozavodsk-avtoservis,
       petrozavodsk-evakuator
+- [x] Скрипт scripts/find-2gis.mjs: поиск организаций в 2ГИС по городу
+      и нише, отбор по отзывам (от 8), фото (от 4), наличию услуг/цен
+      и отсутствию сайта или сайту на конструкторе; добавляет ссылки
+      в local businesses.md
 - [x] data/photos.md: petrozavodsk-avtoservis — 6 (/photo-gallery/),
-      petrozavodsk-evakuator — 9 (/images/branch/)
+      petrozavodsk-evakuator — 9 (/images/branch/); ссылки переведены на 1200x800
 - [x] Отбор фото: у Матэка убраны кадр с белым фоном и кадр с чужой
       вывеской (6 из 8); у Динамики убраны грязные технические планы
       (9 из 12); сетки фото без пустых ячеек
@@ -37,8 +41,9 @@
       (template/rating.js, data-firm-id); при сбое — статичные значения
 - [x] Проект выделен в auto-demos (эталон ниши отдельно
       не создавался — страницы собраны по общему шаблону)
-- [ ] Экспорт data/businesses.xlsx — запускается после шага checker'а,
-      в самом конце прогона (Excel должен быть закрыт)
+- [x] Экспорт data/businesses.xlsx в читаемом виде: 4 листа («База» — 2
+      строки, «Услуги» — 15 строк, «Отзывы» — 8 строк, «Фото» — 15 ссылок),
+      собран из businesses.csv и content/*.json
 - [ ] Деплой на GitHub Pages: публикацию согласовать с человеком
 
 ## Как отмечать

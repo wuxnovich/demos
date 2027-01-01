@@ -209,7 +209,9 @@ async function main() {
       source = 'DOM/сеть (НЕ доверенный — на странице есть фото чужих карточек, проверь глазами)';
       map = photos;
     }
-    const links = [...map.values()].map(p => p.url).slice(0, MAX_PHOTOS);
+    const links = [...map.values()].map(p => p.url)
+      .map(u => u.replace(/_656x340(\.(?:jpe?g|png|webp))$/i, '_1200x800$1'))
+      .slice(0, MAX_PHOTOS);
 
     // Пишем блок слага в data/photos.md: блок заменяется целиком
     fs.mkdirSync('data', { recursive: true });
